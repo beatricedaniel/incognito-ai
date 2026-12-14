@@ -4,13 +4,13 @@ Spec : `spec.md` — message clé : « Un LLM apporte du jugement, pas de l'auto
 
 ## Fil du deck
 
-Situation (le besoin de l'agent administratif) → complication (Gemma seul rate la moitié des données, en 15 min) → question → réponse « jugement, pas autonomie » → trois leçons : ce que le LLM apporte (le « oui »), pourquoi pas seul côté technique, pourquoi pas seul côté utilisateurs → synthèse → chiffre à retenir et perspectives → questions, annexes.
+Situation (le besoin de l'agent administratif) → complication (Gemma seul rate la moitié des données, en 15 min) → question → réponse « jugement, pas autonomie » → trois leçons : ce que le LLM apporte et ce qu'il coûte (le « oui, mais » : la nuance contre le déterminisme), comment compenser ce prix côté technique, pourquoi pas seul côté utilisateurs → synthèse → chiffre à retenir et perspectives → questions, annexes.
 
 | Partie | Idées-clés (une par slide) | Lien avec la suivante |
 |---|---|---|
 | 1. Introduction | deux besoins, une contrainte ; seul, le LLM rate la moitié ; la réponse ; trois leçons | annonce |
-| 2. Le jugement | NER = forme, LLM = contexte ; Gemma retire les intitulés de poste ; écrire la règle une fois | « mais » : il ne peut pas tout faire |
-| 3. Pas seul (technique) | fragile, lent, variable ; le plus petit travail ; même modèle 0,69 → 0,88 ; un verdict, pas une position | « et » : pas seul non plus pour l'utilisateur |
+| 2. Le jugement et son prix | NER = forme, entraînement ; LLM = contexte, prompt et few-shot ; Gemma retire les intitulés de poste ; écrire la règle une fois ; le prix : ni constant, ni bien formaté, ni précis sur les positions | « donc » : ne lui confier que le jugement |
+| 3. Pas seul (technique) | le plus petit travail ; même modèle 0,73 → 0,88, 10 min → 1 min ; un verdict, pas une position | « et » : pas seul non plus pour l'utilisateur |
 | 4. Pas seul (usage) | garder son document, garder la main ; l'original revient, l'oubli ne se corrige pas ; la revue comme évaluation | conséquence |
 | 5. Conclusion | synthèse ; chiffre et perspectives ; clôture | — |
 | Annexes | corpus et méthode ; modèle anglais, pas de documents français ; pistes | — |
@@ -44,15 +44,15 @@ Situation (le besoin de l'agent administratif) → complication (Gemma seul rate
 |---|---|---|---|---|---|---|---|---|
 | 1 | Couverture : « Incognito : anonymiser avec un LLM local » | titre | photo du layout | — | layout 40 | — | — | spec |
 | 2 | Utiliser l'IA ou publier : il faut d'abord effacer les données personnelles | bloc contrainte | turquoise plein (cœur) | jonction 2 blocs → 1 bloc, picto portable | helpers (`join`) | exemple `dessins_ia_generative` (RAG) | bot-2, docksheets, ordinateur-portable | notes intro |
-| 3 | Seul, un LLM local rate la moitié des données personnelles | « 1 sur 2 » géant | échelle | bloc pâle « ce qu'on voulait » à gauche, chevron, chiffre héros + 2 petits chiffres | helpers (`kpi`) | — | chrono-2 | comparaison A |
+| 3 | Seul, un LLM local rate 4 données personnelles sur 10 | « 4 sur 10 » géant | échelle | bloc pâle « ce qu'on voulait » à gauche, chevron, chiffre héros + 2 petits chiffres | helpers (`kpi`) | — | chrono-2 | comparaison A |
 | 4 | Un LLM local est-il utile pour anonymiser ? | la réponse | fond du focus | phrase centrée | layout 05 | — | — | notes |
 | 5 | Le LLM juge bien, mais il ne peut pas travailler seul | les 3 leçons | une carte marine (leçon 1 = le oui) | 3 blocs emboîtés, accolades au-dessus | helpers (`bloc`, `medaillon`) | 41–49 (planche 04) | — | notes |
 | 6 | Le NER voit la forme d'un nom, le LLM juge le contexte | verdict de Gemma | colonne droite à en-tête turquoise | deux colonnes, même extrait de texte, verdicts différents | helpers | 162 (avant/après) | — | config.py, README |
 | 7 | Gemma retire les intitulés de poste, sans perdre un seul vrai nom | barres faux positifs 6 → 2,7 | barres turquoise (C) vs marine pâle (B) | 3 paires de barres dessinées | helpers (`_shape`, `rule`) | exemple `pedagogie` | — | JSON B, C |
 | 8 | Écrire la règle une fois, pour le prompt et pour les labels | la règle (marine) | un aplat marine | relevé des conflits à gauche, fourche règle → prompt / labels à droite | helpers (`table`, `fork`) | 123 (tableau) | — | labels, config.py |
-| 9 | Trop fragile, trop lent, trop variable pour travailler seul | 3 chiffres géants | échelle, blocs emboîtés | 3 colonnes `gap=0` | helpers (`bloc`, `kpi`) | 41 (planche 04) | — | README A |
+| 9 | Le prix : ni constant, ni bien formaté, ni précis sur les positions | 3 chiffres géants | échelle, blocs emboîtés | 3 colonnes `gap=0` | helpers (`bloc`, `kpi`) | 41 (planche 04) | — | README A |
 | 10 | Donner au LLM le plus petit travail qui demande du jugement | boîte Gemma 1/0 | Gemma turquoise, conclusion marine | PDF → fourche regex / GLiNER → jonction candidats → Gemma → revue ; preuves accrochées dessous | helpers (`fork`, `join`, `connect`) | exemple `pipeline_preuves` | — | detector.py, README |
-| 11 | Même modèle, plus petit travail : F1 0,69 → 0,88, 15 min → 1 min | ligne C | ligne turquoise, en-tête marine | tableau 4 × 6 | helpers (`table`) | 123–141 | — | README tableau |
+| 11 | Même modèle, plus petit travail : F1 0,73 → 0,88, 10 min → 1 min | ligne C | ligne turquoise, en-tête marine | tableau 4 × 6 | helpers (`table`) | 123–141 | — | README tableau |
 | 12 | Demander au LLM un verdict, jamais une position dans le texte | réponse « 1 / 0 » | bulles, chevron | deux colonnes de bulles V1 > final, bandeau bas | helpers (`chat`, `banner`) | exemple `pedagogie` | chrono-1 | v1_detector.py, config.py |
 | 13 | (message) Les utilisateurs veulent garder leur document et garder la main | la phrase | échelle, point turquoise | phrase géante, deux pictos | helpers (`statement`) | — | doc-word, usbilite | notes |
 | 14 | L'original revient, mais un nom oublié ne se corrige pas | les deux captures | goutte image + pastilles ✓/✗ | deux moitiés emboîtées | helpers (`image_slot`, `photo`) | 41 | — | routes.py, keyfile.py |
@@ -76,6 +76,8 @@ Situation (le besoin de l'agent administratif) → complication (Gemma seul rate
 - [x] Signature : couverture, 4 (focus), 16 (manifeste).
 
 ## Décisions
+
+- Retours 14/12 : la leçon 1 devient « la nuance contre le déterminisme ». La slide 9 (faiblesses du LLM seul) passe dans la leçon 1 comme « le prix », la lenteur part dans la leçon 2 (slide 11). Chiffres de Gemma seul alignés sur `pipeline_comparison.json` (F1 réparé 0,73, recall 0,62, ~10 min).
 
 - Claim et preuve de la leçon 3 gardées séparées (13 message, 14 preuve) pour créer une rupture avant la dernière partie.
 - Annexes après la clôture, pour les questions.

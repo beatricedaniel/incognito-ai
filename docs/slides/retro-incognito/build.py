@@ -74,7 +74,7 @@ d.notes(s, "Premier besoin : je suis agent administratif, je vois le potentiel d
            "Dans les deux cas : effacer les données personnelles d'abord, sans envoyer le document à un service cloud.")
 
 # ---------------------------------------------------------------- 3. Complication : chiffre héros
-s = slide("Seul, un LLM local rate la moitié des données personnelles",
+s = slide("Seul, un LLM local rate 4 données personnelles sur 10",
             "Gemma 4 E4B utilisé comme détecteur, sur 2 documents de test (7 pages, 35 données).")
 voulu, _, eu = CONTENT.cols([2.6, 0.7, None], gap=0)
 vz = voulu.place(h=1.3, align="ml")
@@ -82,47 +82,52 @@ d.bloc(s, *vz, corners="tl-br", radius=0.4, fill=NAVY_5, title="Ce qu'on voulait
        body="La qualité d'un ChatGPT, sur un portable, sans cloud.", title_size=12, size=10.5)
 d.chevron(s, voulu.right + 0.42, vz.cy, size=0.3)
 hero, petits = eu.pad(0.2, 0.1, 0, 0).rows([1.75, None], gap=0.2)
-d.text(s, hero.x, hero.y, 2.9, hero.h, "1 sur 2", size=66, bold=True, anchor="middle")
+d.text(s, hero.x, hero.y, 2.9, hero.h, "4 sur 10", size=66, bold=True, anchor="middle")
 d.text(s, hero.x + 3.0, hero.y, hero.w - 3.0, hero.h,
-       "**données personnelles ratées**\n(recall 0,56)", size=13, anchor="middle", line_spacing=1.3)
+       "**données personnelles ratées**\n(recall 0,62)", size=13, anchor="middle", line_spacing=1.3)
 k1, k2 = petits.cols(2, gap=0.4)
-d.kpi(s, k1.x, k1.y + 0.1, k1.w, "12–20 min", "pour 7 pages", size=24)
-d.kpi(s, k2.x, k2.y + 0.1, k2.w, "F1 0,06", "tel que l'app l'utilisait (0,69 en réparant)", size=24)
+d.kpi(s, k1.x, k1.y + 0.1, k1.w, "~10 min", "pour 7 pages", size=24)
+d.kpi(s, k2.x, k2.y + 0.1, k2.w, "F1 0,06", "tel que l'app l'utilisait (0,73 en réparant)", size=24)
 d.notes(s, "Ce qu'on voulait : la qualité d'un modèle frontière, mais sur un portable.\n"
            "Ce qu'on a eu avec Gemma 4 E4B seul, notre première version : F1 0,06 tel que l'app l'utilisait, "
            "parce que ses positions dans le texte étaient fausses.\n"
-           "Même en réparant les positions : F1 0,69, la moitié des données ratées, 12 à 20 minutes pour 7 pages.\n"
+           "Même en réparant les positions : F1 0,73, près de 4 données sur 10 ratées, environ 10 minutes pour 7 pages.\n"
            "Comparaison du 14/12/2026, 3 runs, température 0, seed 42.")
 
 # ---------------------------------------------------------------- 4. Question et réponse
 s = d.focus("Un LLM local est-il utile pour anonymiser ?")
 d.statement(s, "Oui : un LLM apporte du jugement,\npas de l'autonomie.", y=2.0, h=1.8, size=30)
 d.notes(s, "La question de ce talk. La réponse d'abord : oui, un LLM local est utile, mais pour juger, "
-           "pas pour faire tout le travail seul.\nPas seul techniquement, et pas seul pour l'utilisateur non plus.")
+           "pas pour faire tout le travail seul.\nLe jugement a un prix, le déterminisme : on le compense en lui "
+           "donnant le plus petit travail. Et l'utilisateur garde la main.")
 
 # ---------------------------------------------------------------- 5. Les trois leçons
 s = slide("Le LLM juge bien, mais il ne peut pas travailler seul",
-            "Trois leçons : la première dit oui, les deux suivantes disent pas seul.")
+            "Trois leçons : la première dit oui, mais, les deux suivantes disent pas seul.")
 etiquettes, corps = CONTENT.place(h=3.1, align="ml").top(0.32, gap=0.55)
-LECONS = [("Le jugement", "Le NER voit la forme d'un nom ; le LLM juge si c'est une donnée personnelle.", "tl"),
-          ("La technique", "Trop lent, variable et fragile pour tout faire : ne lui confier que le jugement.", "none"),
+LECONS = [("Le jugement et son prix", "Le LLM apporte la nuance qu'un NER n'a pas, mais perd la constance "
+           "dont l'anonymisation a besoin.", "tl"),
+          ("La technique", "Le NER trouve et place, le LLM tranche par 1 ou 0 : ne lui confier que le jugement.",
+           "none"),
           ("Les utilisateurs", "Garder leur document, garder la main : la revue humaine peut devenir "
            "l'évaluation.", "br")]
 h5 = max(bloc_height(2.86, t, b, title_size=15, size=11, pad=0.3) for t, b, _ in LECONS) + 0.05
 cols = corps.place(h=h5, align="tl").cols(3, gap=0)
-d.label(s, cols[0].x, etiquettes.y, "Oui", w=cols[0].w, h=0.3, size=10, fill=TURQ)
+d.label(s, cols[0].x, etiquettes.y, "Oui, mais", w=cols[0].w, h=0.3, size=10, fill=TURQ)
 d.label(s, cols[1].x, etiquettes.y, "Pas seul", w=cols[1].w + cols[2].w, h=0.3, size=10, fill=TURQ_20)
 for i, (z, (t, b, c)) in enumerate(zip(cols, LECONS)):
     fill = NAVY if i == 0 else WHITE
     d.bloc(s, *z, corners=c, radius=0.45, fill=fill, title=t, body=b, title_size=15, size=11, pad=0.3)
     d.medaillon(s, z.x + 0.5, z.y, 0.5, text=str(i + 1), fill=TURQ_30, size=13)
-d.notes(s, "Trois leçons. La première explique le oui : ce qu'un LLM apporte qu'un NER classique n'a pas.\n"
-           "Les deux suivantes expliquent le pas seul : la technique d'abord, puis ce que veulent les utilisateurs.")
+d.notes(s, "Trois leçons. La première explique le oui, mais : un LLM apporte la nuance qu'un NER classique n'a "
+           "pas, et la paie en déterminisme.\n"
+           "Les deux suivantes expliquent le pas seul : la technique d'abord, comment compenser ce prix, "
+           "puis ce que veulent les utilisateurs.")
 
 # ---------------------------------------------------------------- Intercalaire 2
-chapitre("Leçon 1 : le LLM apporte du jugement", "02",
+chapitre("Leçon 1 : le jugement, et son prix", "02",
          "culture-data-indus-vol2-illustration-extraits-plan-de-travail-1-02",
-         "Leçon 1, le oui : ce qu'un LLM apporte qu'un NER classique n'a pas.")
+         "Leçon 1, le oui, mais : ce qu'un LLM apporte qu'un NER classique n'a pas, et ce qu'il coûte.")
 SECTION = "Leçon 1 · Le jugement"
 
 # ---------------------------------------------------------------- 6. Leçon 1 : NER vs LLM
@@ -135,10 +140,12 @@ d.text(s, *extrait.pad(0.25, 0), "« …addressed to the **Hearing Officer**… 
 g, _, dr = reste.cols([None, 0.6, None], gap=0)
 COLS = [(g, "GLiNER, NER classique", NAVY_10,
          [("Hearing Officer", "personne : faux"), ("Penelope R. Hartwell-Whitfield", "personne : juste")],
-         "**Il reconnaît une forme** : majuscules, titre, position dans la phrase."),
+         "**Il reconnaît une forme** : majuscules, titre, position. Changer ce qu'il retient : annoter, "
+         "réentraîner."),
         (dr, "Gemma, LLM", TURQ,
          [("Hearing Officer", "0 : un intitulé de poste"), ("Penelope R. Hartwell-Whitfield", "1 : une personne")],
-         "**Il applique la règle du prompt** : « les intitulés de poste ne sont pas des données personnelles »."),
+         "**Il applique la règle du prompt**, avec deux exemples : « les intitulés de poste ne sont pas des "
+         "données personnelles »."),
         ]
 for z, titre, fill, lignes, pied in COLS:
     tete, lig, bas = z.rows([0.42, 1.5, None], gap=0)
@@ -150,12 +157,24 @@ for z, titre, fill, lignes, pied in COLS:
     d.bloc(s, *bas, corners="bottom", radius=0.3, fill=WHITE)
     d.text(s, *bas.pad(0.2, 0.05), pied, size=10, anchor="middle", line_spacing=1.3)
 d.chevron(s, g.right + 0.3, reste.y + 0.42 + 0.75, size=0.3)
-d.notes(s, "Classique NER (GLiNER, spaCy, BERT) : il répond à « est-ce que ça ressemble à un nom ? ».\n"
-           "L'anonymisation demande « est-ce une donnée personnelle sur une personne ? » : un jugement qui dépend "
-           "du contexte et d'une règle.\n"
-           "La règle vit dans le prompt, en français courant : la changer, c'est éditer du texte, pas réentraîner.\n"
-           "Exemple : GLiNER prend « Hearing Officer » pour une personne ; Gemma le rejette comme intitulé de poste. "
-           "[à confirmer : la comparaison dit que Gemma retire 3 à 5 des 6 intitulés, sans le détail par terme]")
+d.notes(s, "L'anonymisation ne demande pas « est-ce que ça ressemble à un nom ? » mais « est-ce une donnée "
+           "personnelle sur quelqu'un, et faut-il la masquer ici ? ». C'est une question de nuance : un poste n'est "
+           "pas une personne, l'adresse d'une administration n'est pas celle d'un résident.\n"
+           "Le NER classique (spaCy, BERT, GLiNER) voit des indices de forme : majuscules, un titre devant, la place "
+           "dans la phrase. « Hearing Officer » a la forme d'un nom propre : il le prend pour une personne.\n"
+           "Pour lui apprendre la nuance, il faut l'entraîner : annoter des centaines, voire des milliers d'exemples, "
+           "puis réentraîner, et recommencer à chaque changement de règle. Les GLiNER spécialisés données "
+           "personnelles sont entraînés sur des milliers de textes synthétiques. GLiNER laisse choisir ses catégories "
+           "au lancement, mais une catégorie n'est qu'un mot : « person », « address ». On ne peut pas lui dire "
+           "« une adresse, sauf celle d'une administration ».\n"
+           "Le LLM, lui, apprend la règle par le prompt : la règle en langage courant, plus quelques exemples "
+           "résolus, c'est le few-shot. Notre prompt en a deux : « Mr. Peter Lawson » → 1, « Saint Joseph Medical "
+           "Center » et son adresse → 0. Il s'appuie aussi sur ce qu'il sait du monde : un « Hearing Officer » est un "
+           "poste. Changer la règle, c'est éditer une ligne et relancer : aucune annotation, aucun entraînement.\n"
+           "Pour être juste : un NER entraîné sur nos exemples apprendrait aussi à écarter les postes. La différence, "
+           "c'est le coût de chaque changement de règle, et une règle qu'on peut relire.\n"
+           "Exemple : GLiNER prend « Hearing Officer » pour une personne ; Gemma le rejette comme intitulé de poste "
+           "(la comparaison le confirme : « Hearing Officer » fait partie des intitulés que Gemma retire).")
 
 # ---------------------------------------------------------------- 7. Leçon 1 : preuve en barres
 s = slide("Gemma retire les intitulés de poste, sans perdre un seul vrai nom",
@@ -184,10 +203,10 @@ d.text(s, *pied, "2 documents synthétiques anglais, 15 personnes : une détecti
        "6 points. Des résultats indicatifs.", size=9, color=NAVY_80, anchor="middle")
 d.notes(s, "Sur les 6 faux positifs de GLiNER sur les personnes, ce sont des intitulés : « Senior HCV Caseworker », "
            "« Hearing Officer », « spouse ».\n"
-           "Gemma en retire 3 à 5 selon le run : precision 0,70 → 0,84, F1 0,80 → 0,88, recall inchangé à 0,93.\n"
+           "Gemma en retire 3 à 4 selon le run : precision 0,70 → 0,84, F1 0,80 → 0,88, recall inchangé à 0,93.\n"
            "Pipeline entier : precision 0,74 → 0,80, F1 0,84 → 0,88, recall inchangé à 0,97.\n"
-           "Même seul, quand Gemma signale quelque chose, il a presque toujours raison (precision 0,91). "
-           "Son jugement est bon, sa couverture non.\n"
+           "Même seul, quand Gemma signale quelque chose, il a presque toujours raison (precision 0,89). "
+           "Son jugement est bon. Mais on va voir ce qu'il coûte.\n"
            "Erreur restante : « Executive Director » parfois gardé.")
 
 # ---------------------------------------------------------------- 8. Leçon 1 : écrire la règle une fois
@@ -217,35 +236,49 @@ d.notes(s, "Le prompt dit : les adresses institutionnelles ne sont pas des donn�
            "La prochaine fois : écrire la règle une fois, avec les utilisateurs, et s'en servir pour le prompt "
            "et pour le guide d'annotation.")
 
-# ---------------------------------------------------------------- Intercalaire 3
-chapitre("Leçon 2 : techniquement, il ne peut pas être seul", "03",
-         "culture-data-indus-vol2-illustration-extraits-plan-de-travail-1",
-         "Leçon 2, le premier pas seul : la technique.")
-SECTION = "Leçon 2 · La technique"
-
-# ---------------------------------------------------------------- 9. Leçon 2 : trois faiblesses
-s = slide("Trop fragile, trop lent, trop variable pour travailler seul",
-            "Gemma 4 E4B utilisé seul comme détecteur, sur les 7 pages de test.")
+# ---------------------------------------------------------------- 9. Leçon 1 : le prix du jugement
+s = slide("Le prix : ni constant, ni bien formaté, ni précis sur les positions",
+            "Gemma 4 E4B utilisé seul comme détecteur, sur les 7 pages de test : ce qu'un NER garantit, lui non.")
 corps, bas = CONTENT.bottom_band(0.55, gap=0.3)
-FAIBLESSES = [("1 sur 20", "Fragile.", "1 position juste sur ~20 détections ; 8 % de JSON invalides.", "tl"),
-              ("15 min", "Lent.", "12 à 20 minutes et 200 appels pour 7 pages. Regex + GLiNER : 24 secondes.",
-               "none"),
-              ("0,68–0,70", "Variable.", "Le F1 change d'un run à l'autre, même à température 0 et seed fixe.",
-               "br")]
+FAIBLESSES = [("20 à 24", "Pas constant.", "Détections justes d'un run à l'autre, même texte, température 0, "
+               "seed fixe. Un NER rend toujours la même réponse.", "tl"),
+              ("6,5 %", "Mal formaté.", "JSON invalide sur 11 à 14 blocs sur 200 : ces blocs sont perdus. Un NER "
+               "rend toujours des spans.", "none"),
+              ("1 sur 22", "Mal placé.", "Une seule position juste sur ~22 détections correctes. Un NER donne des "
+               "positions exactes.", "br")]
 for z, (chiffre, lead, texte, c) in zip(corps.place(h=2.35, align="tl").cols(3, gap=0), FAIBLESSES):
     d.bloc(s, *z, corners=c, radius=0.45, fill=WHITE)
     inner = z.pad(0.3, 0.25)
     d.text(s, inner.x, inner.y, inner.w, 0.85, f"**{chiffre}**", size=28, anchor="middle")
     d.text(s, inner.x, inner.y + 1.0, inner.w, inner.h - 1.0, f"**{lead}** {texte}", size=11, line_spacing=1.35)
-d.takeaway(s, "Ce qu'il fait bien : quand il signale une donnée, il a presque toujours raison (precision 0,91).",
+d.takeaway(s, "Son jugement reste bon : quand il signale une donnée, il a presque toujours raison (precision 0,89).",
            picto="cible", y=corps.y + 2.35 + 0.45)
-d.notes(s, "Notre V1 demandait à Gemma de trouver toutes les données et de les rendre en JSON avec leurs positions.\n"
-           "Fragile : une seule position juste sur une vingtaine de détections correctes ; JSON invalide sur 15 à 16 "
-           "appels sur 200.\n"
-           "Lent : 12 à 20 minutes pour 7 pages, contre 24 secondes pour regex + GLiNER, environ 38 fois plus.\n"
-           "Variable : même à température 0 et seed 42, F1 de 0,68 à 0,70 d'un run à l'autre (requêtes parallèles "
-           "regroupées sur le GPU, probablement). Et l'app elle-même ne fixe ni température ni seed.\n"
-           "Le prompt V1 parle de « texte français » sur un corpus anglais : à dire, c'est la version honnête.")
+d.notes(s, "Le revers de la nuance : un LLM est moins déterministe qu'un NER. Or un process d'anonymisation a "
+           "besoin de trois choses qu'un NER donne par construction.\n"
+           "1. La constance. Même texte, température 0, seed 42 : Gemma trouve 20, 21 ou 24 données justes selon le "
+           "run, recall de 0,57 à 0,69. Probablement les requêtes parallèles regroupées sur le GPU. Et l'app "
+           "elle-même ne fixe ni température ni seed : en production, c'est pire. Le NER rend la même réponse à "
+           "chaque fois : un seul run suffit à le mesurer.\n"
+           "2. Une sortie formatée. Notre V1 demandait un JSON : il est invalide sur 11 à 14 blocs sur 200, environ "
+           "6,5 %. Un bloc au JSON cassé, ce sont des données qui ne seront pas masquées. Le NER rend des spans "
+           "typés, pas du texte à parser.\n"
+           "3. Des positions exactes. Pour masquer, il faut savoir quels caractères effacer. Sur ~22 détections "
+           "correctes, une seule avait les bonnes positions : F1 0,06 tel que l'app l'utilisait. Raison : un LLM lit "
+           "des tokens, pas des caractères ; pour donner une position, il doit compter ce qu'il ne voit pas. "
+           "Un NER classe chaque token, et le tokenizer ramène chaque token à ses positions dans le texte : "
+           "les positions sont exactes par construction. Il peut se tromper sur les bornes, par exemple inclure "
+           "« Mr. », mais il pointe toujours le texte qu'il a vu.\n"
+           "Même la réparation dépend du LLM : on recherche le texte qu'il renvoie dans le bloc. S'il reformule, "
+           "la détection est perdue.\n"
+           "Le prompt V1 parle de « texte français » sur un corpus anglais : à dire, c'est la version honnête.\n"
+           "Transition : son jugement est bon, sa constance non. Leçon 2 : comment garder l'un sans dépendre de "
+           "l'autre.")
+
+# ---------------------------------------------------------------- Intercalaire 3
+chapitre("Leçon 2 : ne lui confier que le jugement", "03",
+         "culture-data-indus-vol2-illustration-extraits-plan-de-travail-1",
+         "Leçon 2, le premier pas seul : la technique, ou comment compenser le prix du jugement.")
+SECTION = "Leçon 2 · La technique"
 
 # ---------------------------------------------------------------- 10. Leçon 2 : pipeline
 s = slide("Donner au LLM le plus petit travail qui demande du jugement",
@@ -264,7 +297,7 @@ d.fork(s, pdf, dets)
 d.join(s, dets, cand)
 d.connect(s, cand, gem)
 d.connect(s, gem, rev)
-for z, texte in [(det_z, "**24 s, recall 0,97.** Regex exact sur téléphones et emails."),
+for z, texte in [(det_z, "**20 s, recall 0,97.** Positions exactes, même réponse à chaque run."),
                  (gem_z, "**19 appels au lieu de 200.** Il lit le bloc de texte et la liste des candidats."),
                  (rev_z, "**Gemma en échec :** on garde le caviardage.")]:
     pz = Frame(z.x - 0.1, preuves.y, min(z.w + 0.2, 9.2 - (z.x - 0.1)), preuves.h)
@@ -273,7 +306,10 @@ for z, texte in [(det_z, "**24 s, recall 0,97.** Regex exact sur téléphones et
     d.rule(s, z.cx, noeuds.bottom + 0.02, z.cx, preuves.y, dash=True)
 d.banner(s, *banniere, "**Gemma n'ajoute rien : il retire des faux positifs.** La precision monte, pas le recall.",
          size=10.5)
-d.notes(s, "Regex pour les téléphones et emails, GLiNER pour les noms et adresses, déduplication, "
+d.notes(s, "Chaque faiblesse de la leçon 1 a sa parade. Positions : c'est GLiNER et les regex qui les donnent. "
+           "Format : Gemma ne répond que 1 ou 0. Constance : si Gemma varie, seule la precision varie, "
+           "le recall reste celui de GLiNER.\n"
+           "Regex pour les téléphones et emails, GLiNER pour les noms et adresses, déduplication, "
            "puis Gemma relit seulement les candidats « personne ».\n"
            "Il reçoit le bloc de texte et une liste numérotée de candidats, et répond 1 ou 0 pour chacun ; "
            "lots de 10, 5 appels en parallèle.\n"
@@ -281,12 +317,12 @@ d.notes(s, "Regex pour les téléphones et emails, GLiNER pour les noms et adres
            "Si Gemma échoue ou saute un candidat, le candidat reste caviardé : choix de sécurité pour la vie privée.")
 
 # ---------------------------------------------------------------- 11. Leçon 2 : tableau A / B / C
-s = slide("Même modèle, plus petit travail : F1 0,69 → 0,88, 15 min → 1 min",
+s = slide("Même modèle, plus petit travail : F1 0,73 → 0,88, 10 min → 1 min",
             "Trois configurations sur les mêmes 2 documents (7 pages, 35 données).")
 ROWS = [["Configuration", "Precision", "Recall", "F1", "Temps", "Appels Gemma"],
-        ["A. Gemma seul, tel que l'app l'utilisait", "1,00", "0,03", "0,06", "~15 min", "200"],
-        ["A. Gemma seul, positions réparées", "0,91", "0,56", "0,69", "~15 min", "200"],
-        ["B. Regex + GLiNER", "0,74", "0,97", "0,84", "24 s", "0"],
+        ["A. Gemma seul, tel que l'app l'utilisait", "1,00", "0,03", "0,06", "~10 min", "200"],
+        ["A. Gemma seul, positions réparées", "0,89", "0,62", "0,73", "~10 min", "200"],
+        ["B. Regex + GLiNER", "0,74", "0,97", "0,84", "20 s", "0"],
         ["C. Regex + GLiNER + Gemma (actuel)", "0,80", "0,97", "0,88", "~1 min", "19"]]
 tz = CONTENT.pad(0, 0.15, 0, 0)
 d.table(s, tz.x, tz.y, tz.w, ROWS, col_widths=[3.4, 1.0, 1.0, 0.9, 1.1, 1.2], row_h=0.48, size=10.5)
@@ -295,10 +331,12 @@ d._shape(s, MSO_SHAPE.ROUNDED_RECTANGLE, *cz, fill=None, line=TURQ, line_w=2.25,
 d.text(s, tz.x, tz.y + 5 * 0.48 + 0.45, tz.w, 0.5,
        "Moyenne de 3 runs Gemma, température 0, seed 42. Résultats indicatifs : 35 données au total.",
        size=9, color=NAVY_80)
-d.notes(s, "La ligne à retenir : même modèle, F1 0,69 → 0,88, et 15 minutes → 1 minute, 200 appels → 19.\n"
-           "B montre que GLiNER fait la découverte : recall 0,97 en 24 secondes.\n"
+d.notes(s, "La ligne à retenir : même modèle, F1 0,73 → 0,88, et 10 minutes → 1 minute, 200 appels → 19.\n"
+           "C'est aussi le dernier défaut du LLM seul, la lenteur : 10 minutes pour 7 pages, environ 29 fois "
+           "plus que regex + GLiNER.\n"
+           "B montre que GLiNER fait la découverte : recall 0,97 en 20 secondes.\n"
            "C montre ce que Gemma ajoute : la precision, sans perte de recall.\n"
-           "Ces chiffres dépendent d'une correction de l'extracteur PDF pas encore commitée.")
+           "Ces chiffres dépendent d'une correction de l'extracteur PDF (lignes jointes par un retour à la ligne, commit bf32760).")
 
 # ---------------------------------------------------------------- 12. Leçon 2 : un verdict, pas une position
 s = slide("Demander au LLM un verdict, jamais une position dans le texte",
@@ -322,8 +360,8 @@ d.text(s, g.x, haut.bottom - 0.3, haut.w, 0.3, "Exemples illustratifs, d'après 
        "pipeline actuel.", size=9, color=NAVY_80)
 d.banner(s, *bas, "**Et mesurer le LLM seul d'abord** : sa place dans le pipeline vient des données, pas de "
          "l'intuition.", picto="chrono-1", size=10.5)
-d.notes(s, "Ne jamais demander à un LLM des positions de caractères : un outil déterministe trouve les spans, "
-           "le LLM rend un verdict.\n"
+d.notes(s, "Ne jamais demander à un LLM des positions de caractères : on a vu pourquoi, il compte des "
+           "caractères qu'il ne voit pas. Un outil déterministe trouve les spans, le LLM rend un verdict.\n"
            "Contraindre la sortie : 1 ou 0, ou la sortie structurée d'Ollama ; fixer température et seed.\n"
            "Quand le LLM échoue, garder le caviardage.\n"
            "Mesurer le LLM seul d'abord : c'est ce qui nous a montré où le mettre.\n"
@@ -417,7 +455,8 @@ d.text(s, 1.7, 1.85, 6.6, 2.7,
        "**Faire de la revue humaine une évaluation** : chaque correction est un label qu'on n'a pas à créer.",
        size=13, anchor="middle", line_spacing=1.6)
 d.notes(s, "En synthèse : oui, un LLM apporte ce que le NER classique ne sait pas faire, juger en contexte en suivant "
-           "une règle écrite.\nMais il est trop lent, trop variable et trop fragile pour travailler seul, "
+           "une règle écrite, sans réentraînement.\nMais il le paie en déterminisme : pas constant, sortie fragile, "
+           "positions fausses, et lent. Il ne peut pas travailler seul, "
            "et les utilisateurs veulent plus que l'anonymisation : continuer à travailler sur leur document et garder "
            "la main.\nTrois pratiques à emporter, une par leçon.")
 
@@ -426,7 +465,7 @@ s = slide("À retenir : même LLM, plus petit travail")
 band, bas = CONTENT.rows([1.35, None], gap=0.35)
 d.bloc(s, *band, corners="tl-br", radius=0.45, fill=NAVY)
 for z, (v, l) in zip(band.pad(0.35, 0.3).cols(3, gap=0.4),
-                     [("15 → 1 min", "pour 7 pages"), ("0,69 → 0,88", "de F1"), ("200 → 19", "appels à Gemma")]):
+                     [("10 → 1 min", "pour 7 pages"), ("0,73 → 0,88", "de F1"), ("200 → 19", "appels à Gemma")]):
     d.kpi(s, z.x, z.y, z.w, v, l, size=24, dark=True)
 etiq, blocs = bas.top(0.3, gap=0.15)
 d.label(s, etiq.x, etiq.y, "Et ensuite", h=0.28, size=10, fill=TURQ)
@@ -435,7 +474,7 @@ PERSP = [("Un modèle dédié pour trouver", "OpenAI Privacy Filter, open-weight
          ("GLiNER fine-tuné en français", "entraîné et évalué avec les corrections de l'écran de revue.", "br")]
 for z, (t, b, c) in zip(blocs.place(h=1.3, align="tl").cols(2, gap=0), PERSP):
     d.bloc(s, *z, corners=c, radius=0.4, fill=WHITE, title=t, body=b, title_size=12, size=10.5, pad=0.25)
-d.notes(s, "Le chiffre à retenir : même LLM, plus petit travail. De 15 minutes à 1, de F1 0,69 à 0,88, "
+d.notes(s, "Le chiffre à retenir : même LLM, plus petit travail. De 10 minutes à 1, de F1 0,73 à 0,88, "
            "de 200 appels à 19.\n"
            "Et ensuite : OpenAI Privacy Filter (avril 2026, Apache 2.0, 1,5 milliard de paramètres dont 50 millions "
            "actifs) pour trouver, avec des positions exactes et sans JSON à casser ; Gemma gardé pour juger. "
@@ -459,10 +498,10 @@ d.bloc(s, *meth, corners="tl-br", radius=0.4, fill=NAVY_5, line=None, title="Mé
             "- Gemma : 3 runs, température 0, seed 42\n- Une détection : environ 6 points de precision sur les personnes",
        title_size=12, size=9.5, pad=0.25)
 ROWS = [["Type", "A réparé", "B", "C"],
-        ["Personne", "1,00 / 0,47 / 0,64", "0,70 / 0,93 / 0,80", "0,84 / 0,93 / 0,88"],
-        ["Adresse", "0,68 / 0,43 / 0,53", "0,63 / 1,00 / 0,77", "0,63 / 1,00 / 0,77"],
-        ["Téléphone", "1,00 / 0,73 / 0,84", "1,00 / 1,00 / 1,00", "1,00 / 1,00 / 1,00"],
-        ["Email", "1,00 / 0,93 / 0,96", "1,00 / 1,00 / 1,00", "1,00 / 1,00 / 1,00"]]
+        ["Personne", "0,97 / 0,60 / 0,74", "0,70 / 0,93 / 0,80", "0,84 / 0,93 / 0,88"],
+        ["Adresse", "0,71 / 0,50 / 0,59", "0,63 / 1,00 / 0,77", "0,63 / 1,00 / 0,77"],
+        ["Téléphone", "0,93 / 0,67 / 0,75", "1,00 / 1,00 / 1,00", "1,00 / 1,00 / 1,00"],
+        ["Email", "1,00 / 0,87 / 0,93", "1,00 / 1,00 / 1,00", "1,00 / 1,00 / 1,00"]]
 d.table(s, tab.x, tab.y, tab.w, ROWS, col_widths=[0.95, 1.42, 1.42, 1.41], row_h=0.45, size=9.5)
 d.text(s, tab.x, tab.y + 5 * 0.45 + 0.3, tab.w, 0.6, "A : Gemma seul. B : regex + GLiNER. C : B avec Gemma. "
        "Chaque case : precision / recall / F1.", size=9, color=NAVY_80)
