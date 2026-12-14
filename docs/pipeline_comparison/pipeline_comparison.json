@@ -1,0 +1,2854 @@
+{
+  "generated_at": "2026-12-14T12:24:32+00:00",
+  "git_commit": "af3cd7d (+ uncommitted changes in src/)",
+  "model": "gemma4:e4b",
+  "gemma_options": {
+    "temperature": 0,
+    "seed": 42
+  },
+  "corpus": {
+    "documents": [
+      "housing_allocation_decision_notice.pdf",
+      "ssa_benefit_verification.pdf"
+    ],
+    "entities": {
+      "total": 35,
+      "address": 10,
+      "person": 15,
+      "phone": 5,
+      "email": 5
+    }
+  },
+  "definitions": {
+    "match": "same page + block + entity type, at least 1 character overlap (score_detections in tests/test_pipeline_f1.py)",
+    "accuracy": "TP / (TP + FP + FN); NER has no true negatives",
+    "strict": "Gemma's own character offsets, kept only if they point at the exact text",
+    "repaired": "Gemma's text re-located in the block, offsets ignored",
+    "runs_seen": "number of runs in which this error appeared"
+  },
+  "configs": {
+    "A": {
+      "label": "Gemma only (V1, commit 0e6c3e2)",
+      "summary": {
+        "runs": 3,
+        "total_seconds": {
+          "mean": 596.14,
+          "min": 555.81,
+          "max": 626.25,
+          "median": 606.36,
+          "stdev": 36.3151
+        },
+        "gemma_calls": {
+          "mean": 200,
+          "min": 200,
+          "max": 200,
+          "median": 200,
+          "stdev": 0.0
+        },
+        "json_parse_failures": {
+          "mean": 13,
+          "min": 11,
+          "max": 14,
+          "median": 14,
+          "stdev": 1.7321
+        },
+        "strict": {
+          "micro": {
+            "tp": {
+              "mean": 1,
+              "min": 1,
+              "max": 1,
+              "median": 1,
+              "stdev": 0.0
+            },
+            "fp": {
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "median": 0,
+              "stdev": 0.0
+            },
+            "fn": {
+              "mean": 34,
+              "min": 34,
+              "max": 34,
+              "median": 34,
+              "stdev": 0.0
+            },
+            "precision": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "median": 1.0,
+              "stdev": 0.0
+            },
+            "recall": {
+              "mean": 0.0286,
+              "min": 0.0286,
+              "max": 0.0286,
+              "median": 0.0286,
+              "stdev": 0.0
+            },
+            "f1": {
+              "mean": 0.0556,
+              "min": 0.0556,
+              "max": 0.0556,
+              "median": 0.0556,
+              "stdev": 0.0
+            },
+            "accuracy": {
+              "mean": 0.0286,
+              "min": 0.0286,
+              "max": 0.0286,
+              "median": 0.0286,
+              "stdev": 0.0
+            }
+          },
+          "person": {
+            "tp": {
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "median": 0,
+              "stdev": 0.0
+            },
+            "fp": {
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "median": 0,
+              "stdev": 0.0
+            },
+            "fn": {
+              "mean": 15,
+              "min": 15,
+              "max": 15,
+              "median": 15,
+              "stdev": 0.0
+            },
+            "precision": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "median": 0.0,
+              "stdev": 0.0
+            },
+            "recall": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "median": 0.0,
+              "stdev": 0.0
+            },
+            "f1": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "median": 0.0,
+              "stdev": 0.0
+            },
+            "accuracy": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "median": 0.0,
+              "stdev": 0.0
+            }
+          },
+          "address": {
+            "tp": {
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "median": 0,
+              "stdev": 0.0
+            },
+            "fp": {
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "median": 0,
+              "stdev": 0.0
+            },
+            "fn": {
+              "mean": 10,
+              "min": 10,
+              "max": 10,
+              "median": 10,
+              "stdev": 0.0
+            },
+            "precision": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "median": 0.0,
+              "stdev": 0.0
+            },
+            "recall": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "median": 0.0,
+              "stdev": 0.0
+            },
+            "f1": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "median": 0.0,
+              "stdev": 0.0
+            },
+            "accuracy": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "median": 0.0,
+              "stdev": 0.0
+            }
+          },
+          "phone": {
+            "tp": {
+              "mean": 1,
+              "min": 1,
+              "max": 1,
+              "median": 1,
+              "stdev": 0.0
+            },
+            "fp": {
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "median": 0,
+              "stdev": 0.0
+            },
+            "fn": {
+              "mean": 4,
+              "min": 4,
+              "max": 4,
+              "median": 4,
+              "stdev": 0.0
+            },
+            "precision": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "median": 1.0,
+              "stdev": 0.0
+            },
+            "recall": {
+              "mean": 0.2,
+              "min": 0.2,
+              "max": 0.2,
+              "median": 0.2,
+              "stdev": 0.0
+            },
+            "f1": {
+              "mean": 0.3333,
+              "min": 0.3333,
+              "max": 0.3333,
+              "median": 0.3333,
+              "stdev": 0.0
+            },
+            "accuracy": {
+              "mean": 0.2,
+              "min": 0.2,
+              "max": 0.2,
+              "median": 0.2,
+              "stdev": 0.0
+            }
+          },
+          "email": {
+            "tp": {
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "median": 0,
+              "stdev": 0.0
+            },
+            "fp": {
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "median": 0,
+              "stdev": 0.0
+            },
+            "fn": {
+              "mean": 5,
+              "min": 5,
+              "max": 5,
+              "median": 5,
+              "stdev": 0.0
+            },
+            "precision": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "median": 0.0,
+              "stdev": 0.0
+            },
+            "recall": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "median": 0.0,
+              "stdev": 0.0
+            },
+            "f1": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "median": 0.0,
+              "stdev": 0.0
+            },
+            "accuracy": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "median": 0.0,
+              "stdev": 0.0
+            }
+          }
+        },
+        "strict_errors": [],
+        "repaired": {
+          "micro": {
+            "tp": {
+              "mean": 21.6667,
+              "min": 20,
+              "max": 24,
+              "median": 21,
+              "stdev": 2.0817
+            },
+            "fp": {
+              "mean": 2.6667,
+              "min": 2,
+              "max": 3,
+              "median": 3,
+              "stdev": 0.5774
+            },
+            "fn": {
+              "mean": 13.3333,
+              "min": 11,
+              "max": 15,
+              "median": 14,
+              "stdev": 2.0817
+            },
+            "precision": {
+              "mean": 0.891,
+              "min": 0.875,
+              "max": 0.9091,
+              "median": 0.8889,
+              "stdev": 0.0171
+            },
+            "recall": {
+              "mean": 0.619,
+              "min": 0.5714,
+              "max": 0.6857,
+              "median": 0.6,
+              "stdev": 0.0595
+            },
+            "f1": {
+              "mean": 0.7293,
+              "min": 0.7018,
+              "max": 0.7742,
+              "median": 0.7119,
+              "stdev": 0.0392
+            },
+            "accuracy": {
+              "mean": 0.5749,
+              "min": 0.5405,
+              "max": 0.6316,
+              "median": 0.5526,
+              "stdev": 0.0495
+            }
+          },
+          "person": {
+            "tp": {
+              "mean": 9,
+              "min": 8,
+              "max": 10,
+              "median": 9,
+              "stdev": 1.0
+            },
+            "fp": {
+              "mean": 0.3333,
+              "min": 0,
+              "max": 1,
+              "median": 0,
+              "stdev": 0.5774
+            },
+            "fn": {
+              "mean": 6,
+              "min": 5,
+              "max": 7,
+              "median": 6,
+              "stdev": 1.0
+            },
+            "precision": {
+              "mean": 0.9697,
+              "min": 0.9091,
+              "max": 1.0,
+              "median": 1.0,
+              "stdev": 0.0525
+            },
+            "recall": {
+              "mean": 0.6,
+              "min": 0.5333,
+              "max": 0.6667,
+              "median": 0.6,
+              "stdev": 0.0667
+            },
+            "f1": {
+              "mean": 0.7383,
+              "min": 0.6957,
+              "max": 0.7692,
+              "median": 0.75,
+              "stdev": 0.0381
+            },
+            "accuracy": {
+              "mean": 0.5861,
+              "min": 0.5333,
+              "max": 0.625,
+              "median": 0.6,
+              "stdev": 0.0474
+            }
+          },
+          "address": {
+            "tp": {
+              "mean": 5,
+              "min": 4,
+              "max": 6,
+              "median": 5,
+              "stdev": 1.0
+            },
+            "fp": {
+              "mean": 2,
+              "min": 2,
+              "max": 2,
+              "median": 2,
+              "stdev": 0.0
+            },
+            "fn": {
+              "mean": 5,
+              "min": 4,
+              "max": 6,
+              "median": 5,
+              "stdev": 1.0
+            },
+            "precision": {
+              "mean": 0.7103,
+              "min": 0.6667,
+              "max": 0.75,
+              "median": 0.7143,
+              "stdev": 0.0418
+            },
+            "recall": {
+              "mean": 0.5,
+              "min": 0.4,
+              "max": 0.6,
+              "median": 0.5,
+              "stdev": 0.1
+            },
+            "f1": {
+              "mean": 0.585,
+              "min": 0.5,
+              "max": 0.6667,
+              "median": 0.5882,
+              "stdev": 0.0834
+            },
+            "accuracy": {
+              "mean": 0.4167,
+              "min": 0.3333,
+              "max": 0.5,
+              "median": 0.4167,
+              "stdev": 0.0834
+            }
+          },
+          "phone": {
+            "tp": {
+              "mean": 3.3333,
+              "min": 2,
+              "max": 4,
+              "median": 4,
+              "stdev": 1.1547
+            },
+            "fp": {
+              "mean": 0.3333,
+              "min": 0,
+              "max": 1,
+              "median": 0,
+              "stdev": 0.5774
+            },
+            "fn": {
+              "mean": 1.6667,
+              "min": 1,
+              "max": 3,
+              "median": 1,
+              "stdev": 1.1547
+            },
+            "precision": {
+              "mean": 0.9333,
+              "min": 0.8,
+              "max": 1.0,
+              "median": 1.0,
+              "stdev": 0.1155
+            },
+            "recall": {
+              "mean": 0.6667,
+              "min": 0.4,
+              "max": 0.8,
+              "median": 0.8,
+              "stdev": 0.2309
+            },
+            "f1": {
+              "mean": 0.7534,
+              "min": 0.5714,
+              "max": 0.8889,
+              "median": 0.8,
+              "stdev": 0.1638
+            },
+            "accuracy": {
+              "mean": 0.6222,
+              "min": 0.4,
+              "max": 0.8,
+              "median": 0.6667,
+              "stdev": 0.2037
+            }
+          },
+          "email": {
+            "tp": {
+              "mean": 4.3333,
+              "min": 4,
+              "max": 5,
+              "median": 4,
+              "stdev": 0.5774
+            },
+            "fp": {
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "median": 0,
+              "stdev": 0.0
+            },
+            "fn": {
+              "mean": 0.6667,
+              "min": 0,
+              "max": 1,
+              "median": 1,
+              "stdev": 0.5774
+            },
+            "precision": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "median": 1.0,
+              "stdev": 0.0
+            },
+            "recall": {
+              "mean": 0.8667,
+              "min": 0.8,
+              "max": 1.0,
+              "median": 0.8,
+              "stdev": 0.1155
+            },
+            "f1": {
+              "mean": 0.9259,
+              "min": 0.8889,
+              "max": 1.0,
+              "median": 0.8889,
+              "stdev": 0.0641
+            },
+            "accuracy": {
+              "mean": 0.8667,
+              "min": 0.8,
+              "max": 1.0,
+              "median": 0.8,
+              "stdev": 0.1155
+            }
+          }
+        },
+        "repaired_errors": [
+          {
+            "kind": "FN",
+            "doc": "housing_allocation_decision_notice.pdf",
+            "entity_type": "address",
+            "text": "1417 Marquette Avenue, Suite 200, Minneapolis, MN 55403-2114",
+            "page": 4,
+            "block_index": 28,
+            "runs_seen": "3/3"
+          },
+          {
+            "kind": "FN",
+            "doc": "housing_allocation_decision_notice.pdf",
+            "entity_type": "address",
+            "text": "4827 Penn Avenue North, Apt 3B, Minneapolis, MN 55412-3174",
+            "page": 1,
+            "block_index": 22,
+            "runs_seen": "3/3"
+          },
+          {
+            "kind": "FN",
+            "doc": "housing_allocation_decision_notice.pdf",
+            "entity_type": "address",
+            "text": "5318 Bryant Avenue South, Apt 2, Minneapolis, MN 55419-2207",
+            "page": 3,
+            "block_index": 25,
+            "runs_seen": "3/3"
+          },
+          {
+            "kind": "FN",
+            "doc": "housing_allocation_decision_notice.pdf",
+            "entity_type": "address",
+            "text": "Abbott Northwestern Hospital, 800 East 28th Street, Minneapolis, MN\n55407-3799",
+            "page": 2,
+            "block_index": 11,
+            "runs_seen": "3/3"
+          },
+          {
+            "kind": "FN",
+            "doc": "housing_allocation_decision_notice.pdf",
+            "entity_type": "person",
+            "text": "Calderón-Whitfield, Marisol E.",
+            "page": 1,
+            "block_index": 8,
+            "runs_seen": "3/3"
+          },
+          {
+            "kind": "FN",
+            "doc": "housing_allocation_decision_notice.pdf",
+            "entity_type": "person",
+            "text": "Mrs. Margaret S. Akinola",
+            "page": 1,
+            "block_index": 24,
+            "runs_seen": "3/3"
+          },
+          {
+            "kind": "FN",
+            "doc": "housing_allocation_decision_notice.pdf",
+            "entity_type": "person",
+            "text": "Mrs. Penelope R. Hartwell-Whitfield",
+            "page": 4,
+            "block_index": 26,
+            "runs_seen": "3/3"
+          },
+          {
+            "kind": "FN",
+            "doc": "housing_allocation_decision_notice.pdf",
+            "entity_type": "person",
+            "text": "Ms. Calderón-Whitfield",
+            "page": 0,
+            "block_index": 11,
+            "runs_seen": "3/3"
+          },
+          {
+            "kind": "FN",
+            "doc": "housing_allocation_decision_notice.pdf",
+            "entity_type": "person",
+            "text": "Ms. Penelope R. Hartwell-Davies",
+            "page": 2,
+            "block_index": 27,
+            "runs_seen": "3/3"
+          },
+          {
+            "kind": "FN",
+            "doc": "housing_allocation_decision_notice.pdf",
+            "entity_type": "email",
+            "text": "m.calderon.whitfield@protonmail.com",
+            "page": 0,
+            "block_index": 10,
+            "runs_seen": "2/3"
+          },
+          {
+            "kind": "FN",
+            "doc": "housing_allocation_decision_notice.pdf",
+            "entity_type": "phone",
+            "text": "(612) 555-0184",
+            "page": 0,
+            "block_index": 10,
+            "runs_seen": "2/3"
+          },
+          {
+            "kind": "FN",
+            "doc": "housing_allocation_decision_notice.pdf",
+            "entity_type": "phone",
+            "text": "(612) 555-7204",
+            "page": 2,
+            "block_index": 13,
+            "runs_seen": "2/3"
+          },
+          {
+            "kind": "FN",
+            "doc": "ssa_benefit_verification.pdf",
+            "entity_type": "address",
+            "text": "4127 Westmoreland Drive, Apt 7C\nCincinnati, OH 45208-3174",
+            "page": 0,
+            "block_index": 16,
+            "runs_seen": "2/3"
+          },
+          {
+            "kind": "FN",
+            "doc": "ssa_benefit_verification.pdf",
+            "entity_type": "person",
+            "text": "Mr. James R. Calloway",
+            "page": 0,
+            "block_index": 16,
+            "runs_seen": "2/3"
+          },
+          {
+            "kind": "FN",
+            "doc": "housing_allocation_decision_notice.pdf",
+            "entity_type": "address",
+            "text": "1729 Hennepin Avenue East, Minneapolis, MN 55414-2218",
+            "page": 1,
+            "block_index": 21,
+            "runs_seen": "1/3"
+          },
+          {
+            "kind": "FN",
+            "doc": "housing_allocation_decision_notice.pdf",
+            "entity_type": "person",
+            "text": "P. Hartwell-Whitfield",
+            "page": 4,
+            "block_index": 18,
+            "runs_seen": "1/3"
+          },
+          {
+            "kind": "FN",
+            "doc": "ssa_benefit_verification.pdf",
+            "entity_type": "phone",
+            "text": "(513) 555-0142",
+            "page": 0,
+            "block_index": 29,
+            "runs_seen": "1/3"
+          },
+          {
+            "kind": "FP",
+            "doc": "housing_allocation_decision_notice.pdf",
+            "entity_type": "address",
+            "text": "5318 Bryant Avenue South",
+            "page": 4,
+            "block_index": 13,
+            "runs_seen": "3/3"
+          },
+          {
+            "kind": "FP",
+            "doc": "housing_allocation_decision_notice.pdf",
+            "entity_type": "address",
+            "text": "Minneapolis, MN 55403-2114",
+            "page": 0,
+            "block_index": 5,
+            "runs_seen": "3/3"
+          },
+          {
+            "kind": "FP",
+            "doc": "housing_allocation_decision_notice.pdf",
+            "entity_type": "person",
+            "text": "04 / 22 / 1983",
+            "page": 1,
+            "block_index": 16,
+            "runs_seen": "1/3"
+          },
+          {
+            "kind": "FP",
+            "doc": "housing_allocation_decision_notice.pdf",
+            "entity_type": "phone",
+            "text": "XXX-XX-4729",
+            "page": 1,
+            "block_index": 10,
+            "runs_seen": "1/3"
+          }
+        ]
+      },
+      "per_run": [
+        {
+          "run": 1,
+          "seconds_per_doc": {
+            "housing_allocation_decision_notice.pdf": 443.46,
+            "ssa_benefit_verification.pdf": 112.35
+          },
+          "total_seconds": 555.81,
+          "raw_detections": 28,
+          "gemma_calls": 200,
+          "gemma_errors": 0,
+          "json_parse_failures": 11,
+          "strict": {
+            "micro": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 34,
+              "precision": 1.0,
+              "recall": 0.0286,
+              "f1": 0.0556,
+              "accuracy": 0.0286
+            },
+            "person": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 15,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "accuracy": 0.0
+            },
+            "address": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 10,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "accuracy": 0.0
+            },
+            "phone": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 4,
+              "precision": 1.0,
+              "recall": 0.2,
+              "f1": 0.3333,
+              "accuracy": 0.2
+            },
+            "email": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 5,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "accuracy": 0.0
+            }
+          },
+          "repaired": {
+            "micro": {
+              "tp": 24,
+              "fp": 3,
+              "fn": 11,
+              "precision": 0.8889,
+              "recall": 0.6857,
+              "f1": 0.7742,
+              "accuracy": 0.6316
+            },
+            "person": {
+              "tp": 10,
+              "fp": 1,
+              "fn": 5,
+              "precision": 0.9091,
+              "recall": 0.6667,
+              "f1": 0.7692,
+              "accuracy": 0.625
+            },
+            "address": {
+              "tp": 6,
+              "fp": 2,
+              "fn": 4,
+              "precision": 0.75,
+              "recall": 0.6,
+              "f1": 0.6667,
+              "accuracy": 0.5
+            },
+            "phone": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 1,
+              "precision": 1.0,
+              "recall": 0.8,
+              "f1": 0.8889,
+              "accuracy": 0.8
+            },
+            "email": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 1,
+              "precision": 1.0,
+              "recall": 0.8,
+              "f1": 0.8889,
+              "accuracy": 0.8
+            }
+          },
+          "errors": {
+            "strict": [],
+            "repaired": [
+              {
+                "kind": "FP",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "address",
+                "text": "Minneapolis, MN 55403-2114",
+                "page": 0,
+                "block_index": 5
+              },
+              {
+                "kind": "FP",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "person",
+                "text": "04 / 22 / 1983",
+                "page": 1,
+                "block_index": 16
+              },
+              {
+                "kind": "FP",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "address",
+                "text": "5318 Bryant Avenue South",
+                "page": 4,
+                "block_index": 13
+              },
+              {
+                "kind": "FN",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "phone",
+                "text": "(612) 555-0184",
+                "page": 0,
+                "block_index": 10
+              },
+              {
+                "kind": "FN",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "email",
+                "text": "m.calderon.whitfield@protonmail.com",
+                "page": 0,
+                "block_index": 10
+              },
+              {
+                "kind": "FN",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "person",
+                "text": "Ms. Calderón-Whitfield",
+                "page": 0,
+                "block_index": 11
+              },
+              {
+                "kind": "FN",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "person",
+                "text": "Calderón-Whitfield, Marisol E.",
+                "page": 1,
+                "block_index": 8
+              },
+              {
+                "kind": "FN",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "address",
+                "text": "4827 Penn Avenue North, Apt 3B, Minneapolis, MN 55412-3174",
+                "page": 1,
+                "block_index": 22
+              },
+              {
+                "kind": "FN",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "person",
+                "text": "Mrs. Margaret S. Akinola",
+                "page": 1,
+                "block_index": 24
+              },
+              {
+                "kind": "FN",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "address",
+                "text": "Abbott Northwestern Hospital, 800 East 28th Street, Minneapolis, MN\n55407-3799",
+                "page": 2,
+                "block_index": 11
+              },
+              {
+                "kind": "FN",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "person",
+                "text": "Ms. Penelope R. Hartwell-Davies",
+                "page": 2,
+                "block_index": 27
+              },
+              {
+                "kind": "FN",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "address",
+                "text": "5318 Bryant Avenue South, Apt 2, Minneapolis, MN 55419-2207",
+                "page": 3,
+                "block_index": 25
+              },
+              {
+                "kind": "FN",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "person",
+                "text": "Mrs. Penelope R. Hartwell-Whitfield",
+                "page": 4,
+                "block_index": 26
+              },
+              {
+                "kind": "FN",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "address",
+                "text": "1417 Marquette Avenue, Suite 200, Minneapolis, MN 55403-2114",
+                "page": 4,
+                "block_index": 28
+              }
+            ]
+          }
+        },
+        {
+          "run": 2,
+          "seconds_per_doc": {
+            "housing_allocation_decision_notice.pdf": 510.34,
+            "ssa_benefit_verification.pdf": 115.91
+          },
+          "total_seconds": 626.25,
+          "raw_detections": 22,
+          "gemma_calls": 200,
+          "gemma_errors": 0,
+          "json_parse_failures": 14,
+          "strict": {
+            "micro": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 34,
+              "precision": 1.0,
+              "recall": 0.0286,
+              "f1": 0.0556,
+              "accuracy": 0.0286
+            },
+            "person": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 15,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "accuracy": 0.0
+            },
+            "address": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 10,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "accuracy": 0.0
+            },
+            "phone": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 4,
+              "precision": 1.0,
+              "recall": 0.2,
+              "f1": 0.3333,
+              "accuracy": 0.2
+            },
+            "email": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 5,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "accuracy": 0.0
+            }
+          },
+          "repaired": {
+            "micro": {
+              "tp": 20,
+              "fp": 2,
+              "fn": 15,
+              "precision": 0.9091,
+              "recall": 0.5714,
+              "f1": 0.7018,
+              "accuracy": 0.5405
+            },
+            "person": {
+              "tp": 9,
+              "fp": 0,
+              "fn": 6,
+              "precision": 1.0,
+              "recall": 0.6,
+              "f1": 0.75,
+              "accuracy": 0.6
+            },
+            "address": {
+              "tp": 5,
+              "fp": 2,
+              "fn": 5,
+              "precision": 0.7143,
+              "recall": 0.5,
+              "f1": 0.5882,
+              "accuracy": 0.4167
+            },
+            "phone": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 3,
+              "precision": 1.0,
+              "recall": 0.4,
+              "f1": 0.5714,
+              "accuracy": 0.4
+            },
+            "email": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 1,
+              "precision": 1.0,
+              "recall": 0.8,
+              "f1": 0.8889,
+              "accuracy": 0.8
+            }
+          },
+          "errors": {
+            "strict": [],
+            "repaired": [
+              {
+                "kind": "FP",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "address",
+                "text": "Minneapolis, MN 55403-2114",
+                "page": 0,
+                "block_index": 5
+              },
+              {
+                "kind": "FP",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "address",
+                "text": "5318 Bryant Avenue South",
+                "page": 4,
+                "block_index": 13
+              },
+              {
+                "kind": "FN",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "phone",
+                "text": "(612) 555-0184",
+                "page": 0,
+                "block_index": 10
+              },
+              {
+                "kind": "FN",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "email",
+                "text": "m.calderon.whitfield@protonmail.com",
+                "page": 0,
+                "block_index": 10
+              },
+              {
+                "kind": "FN",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "person",
+                "text": "Ms. Calderón-Whitfield",
+                "page": 0,
+                "block_index": 11
+              },
+              {
+                "kind": "FN",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "person",
+                "text": "Calderón-Whitfield, Marisol E.",
+                "page": 1,
+                "block_index": 8
+              },
+              {
+                "kind": "FN",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "address",
+                "text": "4827 Penn Avenue North, Apt 3B, Minneapolis, MN 55412-3174",
+                "page": 1,
+                "block_index": 22
+              },
+              {
+                "kind": "FN",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "person",
+                "text": "Mrs. Margaret S. Akinola",
+                "page": 1,
+                "block_index": 24
+              },
+              {
+                "kind": "FN",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "address",
+                "text": "Abbott Northwestern Hospital, 800 East 28th Street, Minneapolis, MN\n55407-3799",
+                "page": 2,
+                "block_index": 11
+              },
+              {
+                "kind": "FN",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "phone",
+                "text": "(612) 555-7204",
+                "page": 2,
+                "block_index": 13
+              },
+              {
+                "kind": "FN",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "person",
+                "text": "Ms. Penelope R. Hartwell-Davies",
+                "page": 2,
+                "block_index": 27
+              },
+              {
+                "kind": "FN",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "address",
+                "text": "5318 Bryant Avenue South, Apt 2, Minneapolis, MN 55419-2207",
+                "page": 3,
+                "block_index": 25
+              },
+              {
+                "kind": "FN",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "person",
+                "text": "Mrs. Penelope R. Hartwell-Whitfield",
+                "page": 4,
+                "block_index": 26
+              },
+              {
+                "kind": "FN",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "address",
+                "text": "1417 Marquette Avenue, Suite 200, Minneapolis, MN 55403-2114",
+                "page": 4,
+                "block_index": 28
+              },
+              {
+                "kind": "FN",
+                "doc": "ssa_benefit_verification.pdf",
+                "entity_type": "person",
+                "text": "Mr. James R. Calloway",
+                "page": 0,
+                "block_index": 16
+              },
+              {
+                "kind": "FN",
+                "doc": "ssa_benefit_verification.pdf",
+                "entity_type": "address",
+                "text": "4127 Westmoreland Drive, Apt 7C\nCincinnati, OH 45208-3174",
+                "page": 0,
+                "block_index": 16
+              },
+              {
+                "kind": "FN",
+                "doc": "ssa_benefit_verification.pdf",
+                "entity_type": "phone",
+                "text": "(513) 555-0142",
+                "page": 0,
+                "block_index": 29
+              }
+            ]
+          }
+        },
+        {
+          "run": 3,
+          "seconds_per_doc": {
+            "housing_allocation_decision_notice.pdf": 495.98,
+            "ssa_benefit_verification.pdf": 110.38
+          },
+          "total_seconds": 606.36,
+          "raw_detections": 24,
+          "gemma_calls": 200,
+          "gemma_errors": 0,
+          "json_parse_failures": 14,
+          "strict": {
+            "micro": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 34,
+              "precision": 1.0,
+              "recall": 0.0286,
+              "f1": 0.0556,
+              "accuracy": 0.0286
+            },
+            "person": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 15,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "accuracy": 0.0
+            },
+            "address": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 10,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "accuracy": 0.0
+            },
+            "phone": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 4,
+              "precision": 1.0,
+              "recall": 0.2,
+              "f1": 0.3333,
+              "accuracy": 0.2
+            },
+            "email": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 5,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "accuracy": 0.0
+            }
+          },
+          "repaired": {
+            "micro": {
+              "tp": 21,
+              "fp": 3,
+              "fn": 14,
+              "precision": 0.875,
+              "recall": 0.6,
+              "f1": 0.7119,
+              "accuracy": 0.5526
+            },
+            "person": {
+              "tp": 8,
+              "fp": 0,
+              "fn": 7,
+              "precision": 1.0,
+              "recall": 0.5333,
+              "f1": 0.6957,
+              "accuracy": 0.5333
+            },
+            "address": {
+              "tp": 4,
+              "fp": 2,
+              "fn": 6,
+              "precision": 0.6667,
+              "recall": 0.4,
+              "f1": 0.5,
+              "accuracy": 0.3333
+            },
+            "phone": {
+              "tp": 4,
+              "fp": 1,
+              "fn": 1,
+              "precision": 0.8,
+              "recall": 0.8,
+              "f1": 0.8,
+              "accuracy": 0.6667
+            },
+            "email": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "accuracy": 1.0
+            }
+          },
+          "errors": {
+            "strict": [],
+            "repaired": [
+              {
+                "kind": "FP",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "address",
+                "text": "Minneapolis, MN 55403-2114",
+                "page": 0,
+                "block_index": 5
+              },
+              {
+                "kind": "FP",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "phone",
+                "text": "XXX-XX-4729",
+                "page": 1,
+                "block_index": 10
+              },
+              {
+                "kind": "FP",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "address",
+                "text": "5318 Bryant Avenue South",
+                "page": 4,
+                "block_index": 13
+              },
+              {
+                "kind": "FN",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "person",
+                "text": "Ms. Calderón-Whitfield",
+                "page": 0,
+                "block_index": 11
+              },
+              {
+                "kind": "FN",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "person",
+                "text": "Calderón-Whitfield, Marisol E.",
+                "page": 1,
+                "block_index": 8
+              },
+              {
+                "kind": "FN",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "address",
+                "text": "1729 Hennepin Avenue East, Minneapolis, MN 55414-2218",
+                "page": 1,
+                "block_index": 21
+              },
+              {
+                "kind": "FN",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "address",
+                "text": "4827 Penn Avenue North, Apt 3B, Minneapolis, MN 55412-3174",
+                "page": 1,
+                "block_index": 22
+              },
+              {
+                "kind": "FN",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "person",
+                "text": "Mrs. Margaret S. Akinola",
+                "page": 1,
+                "block_index": 24
+              },
+              {
+                "kind": "FN",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "address",
+                "text": "Abbott Northwestern Hospital, 800 East 28th Street, Minneapolis, MN\n55407-3799",
+                "page": 2,
+                "block_index": 11
+              },
+              {
+                "kind": "FN",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "phone",
+                "text": "(612) 555-7204",
+                "page": 2,
+                "block_index": 13
+              },
+              {
+                "kind": "FN",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "person",
+                "text": "Ms. Penelope R. Hartwell-Davies",
+                "page": 2,
+                "block_index": 27
+              },
+              {
+                "kind": "FN",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "address",
+                "text": "5318 Bryant Avenue South, Apt 2, Minneapolis, MN 55419-2207",
+                "page": 3,
+                "block_index": 25
+              },
+              {
+                "kind": "FN",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "person",
+                "text": "P. Hartwell-Whitfield",
+                "page": 4,
+                "block_index": 18
+              },
+              {
+                "kind": "FN",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "person",
+                "text": "Mrs. Penelope R. Hartwell-Whitfield",
+                "page": 4,
+                "block_index": 26
+              },
+              {
+                "kind": "FN",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "address",
+                "text": "1417 Marquette Avenue, Suite 200, Minneapolis, MN 55403-2114",
+                "page": 4,
+                "block_index": 28
+              },
+              {
+                "kind": "FN",
+                "doc": "ssa_benefit_verification.pdf",
+                "entity_type": "person",
+                "text": "Mr. James R. Calloway",
+                "page": 0,
+                "block_index": 16
+              },
+              {
+                "kind": "FN",
+                "doc": "ssa_benefit_verification.pdf",
+                "entity_type": "address",
+                "text": "4127 Westmoreland Drive, Apt 7C\nCincinnati, OH 45208-3174",
+                "page": 0,
+                "block_index": 16
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "B": {
+      "label": "Regex + GLiNER",
+      "summary": {
+        "runs": 1,
+        "total_seconds": {
+          "mean": 20.48,
+          "min": 20.48,
+          "max": 20.48,
+          "median": 20.48,
+          "stdev": 0.0
+        },
+        "gemma_calls": {
+          "mean": 0,
+          "min": 0,
+          "max": 0,
+          "median": 0,
+          "stdev": 0.0
+        },
+        "json_parse_failures": {
+          "mean": 0,
+          "min": 0,
+          "max": 0,
+          "median": 0,
+          "stdev": 0.0
+        },
+        "plain": {
+          "micro": {
+            "tp": {
+              "mean": 34,
+              "min": 34,
+              "max": 34,
+              "median": 34,
+              "stdev": 0.0
+            },
+            "fp": {
+              "mean": 12,
+              "min": 12,
+              "max": 12,
+              "median": 12,
+              "stdev": 0.0
+            },
+            "fn": {
+              "mean": 1,
+              "min": 1,
+              "max": 1,
+              "median": 1,
+              "stdev": 0.0
+            },
+            "precision": {
+              "mean": 0.7391,
+              "min": 0.7391,
+              "max": 0.7391,
+              "median": 0.7391,
+              "stdev": 0.0
+            },
+            "recall": {
+              "mean": 0.9714,
+              "min": 0.9714,
+              "max": 0.9714,
+              "median": 0.9714,
+              "stdev": 0.0
+            },
+            "f1": {
+              "mean": 0.8395,
+              "min": 0.8395,
+              "max": 0.8395,
+              "median": 0.8395,
+              "stdev": 0.0
+            },
+            "accuracy": {
+              "mean": 0.7234,
+              "min": 0.7234,
+              "max": 0.7234,
+              "median": 0.7234,
+              "stdev": 0.0
+            }
+          },
+          "person": {
+            "tp": {
+              "mean": 14,
+              "min": 14,
+              "max": 14,
+              "median": 14,
+              "stdev": 0.0
+            },
+            "fp": {
+              "mean": 6,
+              "min": 6,
+              "max": 6,
+              "median": 6,
+              "stdev": 0.0
+            },
+            "fn": {
+              "mean": 1,
+              "min": 1,
+              "max": 1,
+              "median": 1,
+              "stdev": 0.0
+            },
+            "precision": {
+              "mean": 0.7,
+              "min": 0.7,
+              "max": 0.7,
+              "median": 0.7,
+              "stdev": 0.0
+            },
+            "recall": {
+              "mean": 0.9333,
+              "min": 0.9333,
+              "max": 0.9333,
+              "median": 0.9333,
+              "stdev": 0.0
+            },
+            "f1": {
+              "mean": 0.8,
+              "min": 0.8,
+              "max": 0.8,
+              "median": 0.8,
+              "stdev": 0.0
+            },
+            "accuracy": {
+              "mean": 0.6667,
+              "min": 0.6667,
+              "max": 0.6667,
+              "median": 0.6667,
+              "stdev": 0.0
+            }
+          },
+          "address": {
+            "tp": {
+              "mean": 10,
+              "min": 10,
+              "max": 10,
+              "median": 10,
+              "stdev": 0.0
+            },
+            "fp": {
+              "mean": 6,
+              "min": 6,
+              "max": 6,
+              "median": 6,
+              "stdev": 0.0
+            },
+            "fn": {
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "median": 0,
+              "stdev": 0.0
+            },
+            "precision": {
+              "mean": 0.625,
+              "min": 0.625,
+              "max": 0.625,
+              "median": 0.625,
+              "stdev": 0.0
+            },
+            "recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "median": 1.0,
+              "stdev": 0.0
+            },
+            "f1": {
+              "mean": 0.7692,
+              "min": 0.7692,
+              "max": 0.7692,
+              "median": 0.7692,
+              "stdev": 0.0
+            },
+            "accuracy": {
+              "mean": 0.625,
+              "min": 0.625,
+              "max": 0.625,
+              "median": 0.625,
+              "stdev": 0.0
+            }
+          },
+          "phone": {
+            "tp": {
+              "mean": 5,
+              "min": 5,
+              "max": 5,
+              "median": 5,
+              "stdev": 0.0
+            },
+            "fp": {
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "median": 0,
+              "stdev": 0.0
+            },
+            "fn": {
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "median": 0,
+              "stdev": 0.0
+            },
+            "precision": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "median": 1.0,
+              "stdev": 0.0
+            },
+            "recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "median": 1.0,
+              "stdev": 0.0
+            },
+            "f1": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "median": 1.0,
+              "stdev": 0.0
+            },
+            "accuracy": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "median": 1.0,
+              "stdev": 0.0
+            }
+          },
+          "email": {
+            "tp": {
+              "mean": 5,
+              "min": 5,
+              "max": 5,
+              "median": 5,
+              "stdev": 0.0
+            },
+            "fp": {
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "median": 0,
+              "stdev": 0.0
+            },
+            "fn": {
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "median": 0,
+              "stdev": 0.0
+            },
+            "precision": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "median": 1.0,
+              "stdev": 0.0
+            },
+            "recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "median": 1.0,
+              "stdev": 0.0
+            },
+            "f1": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "median": 1.0,
+              "stdev": 0.0
+            },
+            "accuracy": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "median": 1.0,
+              "stdev": 0.0
+            }
+          }
+        },
+        "plain_errors": [
+          {
+            "kind": "FN",
+            "doc": "housing_allocation_decision_notice.pdf",
+            "entity_type": "person",
+            "text": "Thomas R. Calderón",
+            "page": 1,
+            "block_index": 16,
+            "runs_seen": "1/1"
+          },
+          {
+            "kind": "FP",
+            "doc": "housing_allocation_decision_notice.pdf",
+            "entity_type": "address",
+            "text": "5318 Bryant Avenue South",
+            "page": 4,
+            "block_index": 13,
+            "runs_seen": "1/1"
+          },
+          {
+            "kind": "FP",
+            "doc": "housing_allocation_decision_notice.pdf",
+            "entity_type": "address",
+            "text": "Address",
+            "page": 1,
+            "block_index": 20,
+            "runs_seen": "1/1"
+          },
+          {
+            "kind": "FP",
+            "doc": "housing_allocation_decision_notice.pdf",
+            "entity_type": "address",
+            "text": "Previous addresses",
+            "page": 1,
+            "block_index": 19,
+            "runs_seen": "1/1"
+          },
+          {
+            "kind": "FP",
+            "doc": "housing_allocation_decision_notice.pdf",
+            "entity_type": "person",
+            "text": "Executive Director",
+            "page": 4,
+            "block_index": 17,
+            "runs_seen": "1/1"
+          },
+          {
+            "kind": "FP",
+            "doc": "housing_allocation_decision_notice.pdf",
+            "entity_type": "person",
+            "text": "Head of Household",
+            "page": 2,
+            "block_index": 7,
+            "runs_seen": "1/1"
+          },
+          {
+            "kind": "FP",
+            "doc": "housing_allocation_decision_notice.pdf",
+            "entity_type": "person",
+            "text": "Hearing Officer",
+            "page": 4,
+            "block_index": 15,
+            "runs_seen": "1/1"
+          },
+          {
+            "kind": "FP",
+            "doc": "housing_allocation_decision_notice.pdf",
+            "entity_type": "person",
+            "text": "Senior HCV Caseworker",
+            "page": 0,
+            "block_index": 20,
+            "runs_seen": "1/1"
+          },
+          {
+            "kind": "FP",
+            "doc": "housing_allocation_decision_notice.pdf",
+            "entity_type": "person",
+            "text": "hearing officer",
+            "page": 4,
+            "block_index": 15,
+            "runs_seen": "1/1"
+          },
+          {
+            "kind": "FP",
+            "doc": "housing_allocation_decision_notice.pdf",
+            "entity_type": "person",
+            "text": "spouse",
+            "page": 2,
+            "block_index": 16,
+            "runs_seen": "1/1"
+          },
+          {
+            "kind": "FP",
+            "doc": "ssa_benefit_verification.pdf",
+            "entity_type": "address",
+            "text": "600 Williamson Avenue · Cleveland, OH 44141-2018",
+            "page": 0,
+            "block_index": 12,
+            "runs_seen": "1/1"
+          },
+          {
+            "kind": "FP",
+            "doc": "ssa_benefit_verification.pdf",
+            "entity_type": "address",
+            "text": "Mailing address",
+            "page": 0,
+            "block_index": 29,
+            "runs_seen": "1/1"
+          },
+          {
+            "kind": "FP",
+            "doc": "ssa_benefit_verification.pdf",
+            "entity_type": "address",
+            "text": "address",
+            "page": 1,
+            "block_index": 15,
+            "runs_seen": "1/1"
+          }
+        ]
+      },
+      "per_run": [
+        {
+          "run": 1,
+          "seconds_per_doc": {
+            "housing_allocation_decision_notice.pdf": 14.75,
+            "ssa_benefit_verification.pdf": 5.73
+          },
+          "total_seconds": 20.48,
+          "raw_detections": 46,
+          "gemma_calls": 0,
+          "gemma_errors": 0,
+          "json_parse_failures": 0,
+          "plain": {
+            "micro": {
+              "tp": 34,
+              "fp": 12,
+              "fn": 1,
+              "precision": 0.7391,
+              "recall": 0.9714,
+              "f1": 0.8395,
+              "accuracy": 0.7234
+            },
+            "person": {
+              "tp": 14,
+              "fp": 6,
+              "fn": 1,
+              "precision": 0.7,
+              "recall": 0.9333,
+              "f1": 0.8,
+              "accuracy": 0.6667
+            },
+            "address": {
+              "tp": 10,
+              "fp": 6,
+              "fn": 0,
+              "precision": 0.625,
+              "recall": 1.0,
+              "f1": 0.7692,
+              "accuracy": 0.625
+            },
+            "phone": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "accuracy": 1.0
+            },
+            "email": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "accuracy": 1.0
+            }
+          },
+          "errors": {
+            "plain": [
+              {
+                "kind": "FP",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "person",
+                "text": "Senior HCV Caseworker",
+                "page": 0,
+                "block_index": 20
+              },
+              {
+                "kind": "FP",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "address",
+                "text": "Previous addresses",
+                "page": 1,
+                "block_index": 19
+              },
+              {
+                "kind": "FP",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "address",
+                "text": "Address",
+                "page": 1,
+                "block_index": 20
+              },
+              {
+                "kind": "FP",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "person",
+                "text": "Head of Household",
+                "page": 2,
+                "block_index": 7
+              },
+              {
+                "kind": "FP",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "person",
+                "text": "spouse",
+                "page": 2,
+                "block_index": 16
+              },
+              {
+                "kind": "FP",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "address",
+                "text": "5318 Bryant Avenue South",
+                "page": 4,
+                "block_index": 13
+              },
+              {
+                "kind": "FP",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "person",
+                "text": "Hearing Officer",
+                "page": 4,
+                "block_index": 15
+              },
+              {
+                "kind": "FP",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "person",
+                "text": "hearing officer",
+                "page": 4,
+                "block_index": 15
+              },
+              {
+                "kind": "FP",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "person",
+                "text": "Executive Director",
+                "page": 4,
+                "block_index": 17
+              },
+              {
+                "kind": "FN",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "person",
+                "text": "Thomas R. Calderón",
+                "page": 1,
+                "block_index": 16
+              },
+              {
+                "kind": "FP",
+                "doc": "ssa_benefit_verification.pdf",
+                "entity_type": "address",
+                "text": "600 Williamson Avenue · Cleveland, OH 44141-2018",
+                "page": 0,
+                "block_index": 12
+              },
+              {
+                "kind": "FP",
+                "doc": "ssa_benefit_verification.pdf",
+                "entity_type": "address",
+                "text": "Mailing address",
+                "page": 0,
+                "block_index": 29
+              },
+              {
+                "kind": "FP",
+                "doc": "ssa_benefit_verification.pdf",
+                "entity_type": "address",
+                "text": "address",
+                "page": 1,
+                "block_index": 15
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "C": {
+      "label": "Regex + GLiNER + Gemma confirmation (current)",
+      "summary": {
+        "runs": 3,
+        "total_seconds": {
+          "mean": 63.8567,
+          "min": 53.01,
+          "max": 84.1,
+          "median": 54.46,
+          "stdev": 17.5462
+        },
+        "gemma_calls": {
+          "mean": 19,
+          "min": 19,
+          "max": 19,
+          "median": 19,
+          "stdev": 0.0
+        },
+        "json_parse_failures": {
+          "mean": 0,
+          "min": 0,
+          "max": 0,
+          "median": 0,
+          "stdev": 0.0
+        },
+        "plain": {
+          "micro": {
+            "tp": {
+              "mean": 34,
+              "min": 34,
+              "max": 34,
+              "median": 34,
+              "stdev": 0.0
+            },
+            "fp": {
+              "mean": 8.6667,
+              "min": 8,
+              "max": 9,
+              "median": 9,
+              "stdev": 0.5774
+            },
+            "fn": {
+              "mean": 1,
+              "min": 1,
+              "max": 1,
+              "median": 1,
+              "stdev": 0.0
+            },
+            "precision": {
+              "mean": 0.797,
+              "min": 0.7907,
+              "max": 0.8095,
+              "median": 0.7907,
+              "stdev": 0.0109
+            },
+            "recall": {
+              "mean": 0.9714,
+              "min": 0.9714,
+              "max": 0.9714,
+              "median": 0.9714,
+              "stdev": 0.0
+            },
+            "f1": {
+              "mean": 0.8756,
+              "min": 0.8718,
+              "max": 0.8831,
+              "median": 0.8718,
+              "stdev": 0.0065
+            },
+            "accuracy": {
+              "mean": 0.7787,
+              "min": 0.7727,
+              "max": 0.7907,
+              "median": 0.7727,
+              "stdev": 0.0104
+            }
+          },
+          "person": {
+            "tp": {
+              "mean": 14,
+              "min": 14,
+              "max": 14,
+              "median": 14,
+              "stdev": 0.0
+            },
+            "fp": {
+              "mean": 2.6667,
+              "min": 2,
+              "max": 3,
+              "median": 3,
+              "stdev": 0.5774
+            },
+            "fn": {
+              "mean": 1,
+              "min": 1,
+              "max": 1,
+              "median": 1,
+              "stdev": 0.0
+            },
+            "precision": {
+              "mean": 0.8407,
+              "min": 0.8235,
+              "max": 0.875,
+              "median": 0.8235,
+              "stdev": 0.0297
+            },
+            "recall": {
+              "mean": 0.9333,
+              "min": 0.9333,
+              "max": 0.9333,
+              "median": 0.9333,
+              "stdev": 0.0
+            },
+            "f1": {
+              "mean": 0.8844,
+              "min": 0.875,
+              "max": 0.9032,
+              "median": 0.875,
+              "stdev": 0.0163
+            },
+            "accuracy": {
+              "mean": 0.793,
+              "min": 0.7778,
+              "max": 0.8235,
+              "median": 0.7778,
+              "stdev": 0.0264
+            }
+          },
+          "address": {
+            "tp": {
+              "mean": 10,
+              "min": 10,
+              "max": 10,
+              "median": 10,
+              "stdev": 0.0
+            },
+            "fp": {
+              "mean": 6,
+              "min": 6,
+              "max": 6,
+              "median": 6,
+              "stdev": 0.0
+            },
+            "fn": {
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "median": 0,
+              "stdev": 0.0
+            },
+            "precision": {
+              "mean": 0.625,
+              "min": 0.625,
+              "max": 0.625,
+              "median": 0.625,
+              "stdev": 0.0
+            },
+            "recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "median": 1.0,
+              "stdev": 0.0
+            },
+            "f1": {
+              "mean": 0.7692,
+              "min": 0.7692,
+              "max": 0.7692,
+              "median": 0.7692,
+              "stdev": 0.0
+            },
+            "accuracy": {
+              "mean": 0.625,
+              "min": 0.625,
+              "max": 0.625,
+              "median": 0.625,
+              "stdev": 0.0
+            }
+          },
+          "phone": {
+            "tp": {
+              "mean": 5,
+              "min": 5,
+              "max": 5,
+              "median": 5,
+              "stdev": 0.0
+            },
+            "fp": {
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "median": 0,
+              "stdev": 0.0
+            },
+            "fn": {
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "median": 0,
+              "stdev": 0.0
+            },
+            "precision": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "median": 1.0,
+              "stdev": 0.0
+            },
+            "recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "median": 1.0,
+              "stdev": 0.0
+            },
+            "f1": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "median": 1.0,
+              "stdev": 0.0
+            },
+            "accuracy": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "median": 1.0,
+              "stdev": 0.0
+            }
+          },
+          "email": {
+            "tp": {
+              "mean": 5,
+              "min": 5,
+              "max": 5,
+              "median": 5,
+              "stdev": 0.0
+            },
+            "fp": {
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "median": 0,
+              "stdev": 0.0
+            },
+            "fn": {
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "median": 0,
+              "stdev": 0.0
+            },
+            "precision": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "median": 1.0,
+              "stdev": 0.0
+            },
+            "recall": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "median": 1.0,
+              "stdev": 0.0
+            },
+            "f1": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "median": 1.0,
+              "stdev": 0.0
+            },
+            "accuracy": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "median": 1.0,
+              "stdev": 0.0
+            }
+          }
+        },
+        "plain_errors": [
+          {
+            "kind": "FN",
+            "doc": "housing_allocation_decision_notice.pdf",
+            "entity_type": "person",
+            "text": "Thomas R. Calderón",
+            "page": 1,
+            "block_index": 16,
+            "runs_seen": "3/3"
+          },
+          {
+            "kind": "FP",
+            "doc": "housing_allocation_decision_notice.pdf",
+            "entity_type": "address",
+            "text": "5318 Bryant Avenue South",
+            "page": 4,
+            "block_index": 13,
+            "runs_seen": "3/3"
+          },
+          {
+            "kind": "FP",
+            "doc": "housing_allocation_decision_notice.pdf",
+            "entity_type": "address",
+            "text": "Address",
+            "page": 1,
+            "block_index": 20,
+            "runs_seen": "3/3"
+          },
+          {
+            "kind": "FP",
+            "doc": "housing_allocation_decision_notice.pdf",
+            "entity_type": "address",
+            "text": "Previous addresses",
+            "page": 1,
+            "block_index": 19,
+            "runs_seen": "3/3"
+          },
+          {
+            "kind": "FP",
+            "doc": "housing_allocation_decision_notice.pdf",
+            "entity_type": "person",
+            "text": "Executive Director",
+            "page": 4,
+            "block_index": 17,
+            "runs_seen": "3/3"
+          },
+          {
+            "kind": "FP",
+            "doc": "housing_allocation_decision_notice.pdf",
+            "entity_type": "person",
+            "text": "spouse",
+            "page": 2,
+            "block_index": 16,
+            "runs_seen": "3/3"
+          },
+          {
+            "kind": "FP",
+            "doc": "ssa_benefit_verification.pdf",
+            "entity_type": "address",
+            "text": "600 Williamson Avenue · Cleveland, OH 44141-2018",
+            "page": 0,
+            "block_index": 12,
+            "runs_seen": "3/3"
+          },
+          {
+            "kind": "FP",
+            "doc": "ssa_benefit_verification.pdf",
+            "entity_type": "address",
+            "text": "Mailing address",
+            "page": 0,
+            "block_index": 29,
+            "runs_seen": "3/3"
+          },
+          {
+            "kind": "FP",
+            "doc": "ssa_benefit_verification.pdf",
+            "entity_type": "address",
+            "text": "address",
+            "page": 1,
+            "block_index": 15,
+            "runs_seen": "3/3"
+          },
+          {
+            "kind": "FP",
+            "doc": "housing_allocation_decision_notice.pdf",
+            "entity_type": "person",
+            "text": "Head of Household",
+            "page": 2,
+            "block_index": 7,
+            "runs_seen": "2/3"
+          }
+        ]
+      },
+      "per_run": [
+        {
+          "run": 1,
+          "seconds_per_doc": {
+            "housing_allocation_decision_notice.pdf": 76.78,
+            "ssa_benefit_verification.pdf": 7.32
+          },
+          "total_seconds": 84.1,
+          "raw_detections": 42,
+          "gemma_calls": 19,
+          "gemma_errors": 0,
+          "json_parse_failures": 0,
+          "plain": {
+            "micro": {
+              "tp": 34,
+              "fp": 8,
+              "fn": 1,
+              "precision": 0.8095,
+              "recall": 0.9714,
+              "f1": 0.8831,
+              "accuracy": 0.7907
+            },
+            "person": {
+              "tp": 14,
+              "fp": 2,
+              "fn": 1,
+              "precision": 0.875,
+              "recall": 0.9333,
+              "f1": 0.9032,
+              "accuracy": 0.8235
+            },
+            "address": {
+              "tp": 10,
+              "fp": 6,
+              "fn": 0,
+              "precision": 0.625,
+              "recall": 1.0,
+              "f1": 0.7692,
+              "accuracy": 0.625
+            },
+            "phone": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "accuracy": 1.0
+            },
+            "email": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "accuracy": 1.0
+            }
+          },
+          "errors": {
+            "plain": [
+              {
+                "kind": "FP",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "address",
+                "text": "Previous addresses",
+                "page": 1,
+                "block_index": 19
+              },
+              {
+                "kind": "FP",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "address",
+                "text": "Address",
+                "page": 1,
+                "block_index": 20
+              },
+              {
+                "kind": "FP",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "address",
+                "text": "5318 Bryant Avenue South",
+                "page": 4,
+                "block_index": 13
+              },
+              {
+                "kind": "FP",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "person",
+                "text": "spouse",
+                "page": 2,
+                "block_index": 16
+              },
+              {
+                "kind": "FP",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "person",
+                "text": "Executive Director",
+                "page": 4,
+                "block_index": 17
+              },
+              {
+                "kind": "FN",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "person",
+                "text": "Thomas R. Calderón",
+                "page": 1,
+                "block_index": 16
+              },
+              {
+                "kind": "FP",
+                "doc": "ssa_benefit_verification.pdf",
+                "entity_type": "address",
+                "text": "600 Williamson Avenue · Cleveland, OH 44141-2018",
+                "page": 0,
+                "block_index": 12
+              },
+              {
+                "kind": "FP",
+                "doc": "ssa_benefit_verification.pdf",
+                "entity_type": "address",
+                "text": "Mailing address",
+                "page": 0,
+                "block_index": 29
+              },
+              {
+                "kind": "FP",
+                "doc": "ssa_benefit_verification.pdf",
+                "entity_type": "address",
+                "text": "address",
+                "page": 1,
+                "block_index": 15
+              }
+            ]
+          }
+        },
+        {
+          "run": 2,
+          "seconds_per_doc": {
+            "housing_allocation_decision_notice.pdf": 47.86,
+            "ssa_benefit_verification.pdf": 6.6
+          },
+          "total_seconds": 54.46,
+          "raw_detections": 43,
+          "gemma_calls": 19,
+          "gemma_errors": 0,
+          "json_parse_failures": 0,
+          "plain": {
+            "micro": {
+              "tp": 34,
+              "fp": 9,
+              "fn": 1,
+              "precision": 0.7907,
+              "recall": 0.9714,
+              "f1": 0.8718,
+              "accuracy": 0.7727
+            },
+            "person": {
+              "tp": 14,
+              "fp": 3,
+              "fn": 1,
+              "precision": 0.8235,
+              "recall": 0.9333,
+              "f1": 0.875,
+              "accuracy": 0.7778
+            },
+            "address": {
+              "tp": 10,
+              "fp": 6,
+              "fn": 0,
+              "precision": 0.625,
+              "recall": 1.0,
+              "f1": 0.7692,
+              "accuracy": 0.625
+            },
+            "phone": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "accuracy": 1.0
+            },
+            "email": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "accuracy": 1.0
+            }
+          },
+          "errors": {
+            "plain": [
+              {
+                "kind": "FP",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "address",
+                "text": "Previous addresses",
+                "page": 1,
+                "block_index": 19
+              },
+              {
+                "kind": "FP",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "address",
+                "text": "Address",
+                "page": 1,
+                "block_index": 20
+              },
+              {
+                "kind": "FP",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "address",
+                "text": "5318 Bryant Avenue South",
+                "page": 4,
+                "block_index": 13
+              },
+              {
+                "kind": "FP",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "person",
+                "text": "Head of Household",
+                "page": 2,
+                "block_index": 7
+              },
+              {
+                "kind": "FP",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "person",
+                "text": "spouse",
+                "page": 2,
+                "block_index": 16
+              },
+              {
+                "kind": "FP",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "person",
+                "text": "Executive Director",
+                "page": 4,
+                "block_index": 17
+              },
+              {
+                "kind": "FN",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "person",
+                "text": "Thomas R. Calderón",
+                "page": 1,
+                "block_index": 16
+              },
+              {
+                "kind": "FP",
+                "doc": "ssa_benefit_verification.pdf",
+                "entity_type": "address",
+                "text": "600 Williamson Avenue · Cleveland, OH 44141-2018",
+                "page": 0,
+                "block_index": 12
+              },
+              {
+                "kind": "FP",
+                "doc": "ssa_benefit_verification.pdf",
+                "entity_type": "address",
+                "text": "Mailing address",
+                "page": 0,
+                "block_index": 29
+              },
+              {
+                "kind": "FP",
+                "doc": "ssa_benefit_verification.pdf",
+                "entity_type": "address",
+                "text": "address",
+                "page": 1,
+                "block_index": 15
+              }
+            ]
+          }
+        },
+        {
+          "run": 3,
+          "seconds_per_doc": {
+            "housing_allocation_decision_notice.pdf": 46.19,
+            "ssa_benefit_verification.pdf": 6.82
+          },
+          "total_seconds": 53.01,
+          "raw_detections": 43,
+          "gemma_calls": 19,
+          "gemma_errors": 0,
+          "json_parse_failures": 0,
+          "plain": {
+            "micro": {
+              "tp": 34,
+              "fp": 9,
+              "fn": 1,
+              "precision": 0.7907,
+              "recall": 0.9714,
+              "f1": 0.8718,
+              "accuracy": 0.7727
+            },
+            "person": {
+              "tp": 14,
+              "fp": 3,
+              "fn": 1,
+              "precision": 0.8235,
+              "recall": 0.9333,
+              "f1": 0.875,
+              "accuracy": 0.7778
+            },
+            "address": {
+              "tp": 10,
+              "fp": 6,
+              "fn": 0,
+              "precision": 0.625,
+              "recall": 1.0,
+              "f1": 0.7692,
+              "accuracy": 0.625
+            },
+            "phone": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "accuracy": 1.0
+            },
+            "email": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "accuracy": 1.0
+            }
+          },
+          "errors": {
+            "plain": [
+              {
+                "kind": "FP",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "address",
+                "text": "Previous addresses",
+                "page": 1,
+                "block_index": 19
+              },
+              {
+                "kind": "FP",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "address",
+                "text": "Address",
+                "page": 1,
+                "block_index": 20
+              },
+              {
+                "kind": "FP",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "address",
+                "text": "5318 Bryant Avenue South",
+                "page": 4,
+                "block_index": 13
+              },
+              {
+                "kind": "FP",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "person",
+                "text": "Head of Household",
+                "page": 2,
+                "block_index": 7
+              },
+              {
+                "kind": "FP",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "person",
+                "text": "spouse",
+                "page": 2,
+                "block_index": 16
+              },
+              {
+                "kind": "FP",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "person",
+                "text": "Executive Director",
+                "page": 4,
+                "block_index": 17
+              },
+              {
+                "kind": "FN",
+                "doc": "housing_allocation_decision_notice.pdf",
+                "entity_type": "person",
+                "text": "Thomas R. Calderón",
+                "page": 1,
+                "block_index": 16
+              },
+              {
+                "kind": "FP",
+                "doc": "ssa_benefit_verification.pdf",
+                "entity_type": "address",
+                "text": "600 Williamson Avenue · Cleveland, OH 44141-2018",
+                "page": 0,
+                "block_index": 12
+              },
+              {
+                "kind": "FP",
+                "doc": "ssa_benefit_verification.pdf",
+                "entity_type": "address",
+                "text": "Mailing address",
+                "page": 0,
+                "block_index": 29
+              },
+              {
+                "kind": "FP",
+                "doc": "ssa_benefit_verification.pdf",
+                "entity_type": "address",
+                "text": "address",
+                "page": 1,
+                "block_index": 15
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

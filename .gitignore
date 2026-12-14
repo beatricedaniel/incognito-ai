@@ -34,7 +34,6 @@ htmlcov/
 
 # Project-specific exclusions
 data/
-docs/
 .claude/
 .mcp.json
 _bmad*/
@@ -51,3 +50,6 @@ assets/*
 !assets/pipeline.png
 !assets/architecture.png
 scripts/generate_diagrams.py
+
+# Office lock files
+~$*

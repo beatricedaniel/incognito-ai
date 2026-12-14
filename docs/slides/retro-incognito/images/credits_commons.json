@@ -1,0 +1,20 @@
+{
+ "chatgpt": {
+  "titre": "ChatGPT-Logo.svg",
+  "auteur": "OpenAI",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:ChatGPT-Logo.svg"
+ },
+ "chatgpt2": {
+  "titre": "ChatGPT logo.svg",
+  "auteur": "Original: OpenAI Vector: Zhing Za",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:ChatGPT_logo.svg"
+ },
+ "openai": {
+  "titre": "OpenAI Logo.svg",
+  "auteur": "OpenAI",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:OpenAI_wordmark_2017.svg"
+ }
+}

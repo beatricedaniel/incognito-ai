@@ -63,7 +63,11 @@ def extract_blocks(pdf_path: Path) -> list[TextBlock]:
                 if block.get("type") != 0:
                     continue
                 lines = block.get("lines", [])
-                text = "".join(span["text"] for line in lines for span in line.get("spans", []))
+                # Lines are joined with "\n" so words on consecutive lines stay
+                # separate for NER and offsets match the golden annotations.
+                text = "\n".join(
+                    "".join(span["text"] for span in line.get("spans", [])) for line in lines
+                )
                 if not text.strip():
                     continue
                 x0, y0, x1, y1 = block["bbox"]
