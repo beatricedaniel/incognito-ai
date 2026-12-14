@@ -12,12 +12,12 @@ Three configurations on the same corpus: **A** Gemma 4 E4B alone (V1 detector, c
 ## Governing thought
 
 > **An LLM brings judgement, not autonomy.**
-> It does what classic NER can't (judging in context, following a rule you write), but it's too slow, too variable and too fragile in its output to work alone, and users need more than anonymization: to keep working on their document and to stay in control.
+> It brings the nuance classic NER can't (judging in context, following a rule you write in the prompt, no retraining), but it pays for it in determinism: inconsistent detections, fragile formatted output, wrong text positions, and slowness. So it can't work alone: deterministic tools find and place, the LLM judges. And users need more than anonymization: to keep working on their document and to stay in control.
 
 - Short version for the answer slide: "An LLM brings judgement, not autonomy."
 - Full version for the synthesis slide.
-- Test: ask "why?" → Lesson 1 answers "why judgement", Lesson 2 answers "why not alone (technically)", Lesson 3 answers "why not alone (for users)".
-- Order: by the logic of the answer - the "yes" first (Lesson 1), then the two "not alone" reasons (Lesson 2 technical, Lesson 3 users).
+- Test: ask "why?" → Lesson 1 answers "why judgement, and at what cost", Lesson 2 answers "why not alone (technically): how to pay that cost", Lesson 3 answers "why not alone (for users)".
+- Order: by the logic of the answer - the "yes, but" first (Lesson 1: nuance vs determinism), then the two "not alone" reasons (Lesson 2 technical remedy, Lesson 3 users).
 - <weakest link: the reversible-mode half of Lesson 3 supports "users need more than anonymization" but not "not autonomy". Fine for the full sentence; on the answer slide, say it out loud: "not alone - neither technically nor for the user">
 - Pyramid check (done 2026-12-14): answer first ✓, SCQA ✓, one question ✓, 3 inductive lessons ✓, MECE (LLM strengths / LLM limits / user needs) ✓, every slide title is a message ✓, roadmap claims = claim-slide titles ✓, takeaways map 1:1 to lessons ✓, detail in backup ✓. Re-check after each edit: read only the slide titles aloud.
 
@@ -27,8 +27,8 @@ Three configurations on the same corpus: **A** Gemma 4 E4B alone (V1 detector, c
 |---|---|---|
 | 0:00–2:30 | Intro (SCQA) + answer | 2 |
 | 2:30–3:30 | Roadmap (key line) | 1 |
-| 3:30–8:00 | Lesson 1 - what an LLM brings | 3 |
-| 8:00–12:30 | Lesson 2 - why not alone | 3 |
+| 3:30–9:00 | Lesson 1 - what an LLM brings, and its price | 4 |
+| 9:00–12:30 | Lesson 2 - give it only the judgement | 3 |
 | 12:30–17:00 | Lesson 3 - what users expect | 3 |
 | 17:00–19:00 | Synthesis | 1 |
 | 19:00–20:00 | Close + open questions | 1 |
@@ -43,19 +43,21 @@ Three configurations on the same corpus: **A** Gemma 4 E4B alone (V1 detector, c
   - <optional hook for Lesson 1: the two needs may not mask the same things (AI use: mask everyone; publication: residents and families, maybe not the director's name) - check with your real context>
 - **Complication (R2 vs R1):**
   - R2 (what we wanted): frontier-LLM-quality anonymization, running fully on a laptop.
-  - R1 (what we got with the local LLM alone): Gemma 4 E4B used as the detector scored **F1 0.06** as the app used it (of ~20 correct detections, only 1 came with the right text position). Even with positions repaired: **F1 0.69, half the personal data missed, 12–20 minutes for 7 pages.**
+  - R1 (what we got with the local LLM alone): Gemma 4 E4B used as the detector scored **F1 0.06** as the app used it (of ~22 correct detections, only 1 came with the right text position). Even with positions repaired: **F1 0.73, ~4 in 10 personal data items missed, ~10 minutes for 7 pages.**
 - **Question:** Is a local LLM useful for anonymizing documents?
 - **Answer (one slide):** "Yes: an LLM brings judgement, not autonomy." (starts with "Yes" so it answers the question directly)
-  - <no teaser number here: the R1 numbers already appear in the complication, and "0.69 → 0.88" is saved for Lesson 2 and the close - three uses would wear it out>
+  - <no teaser number here: the R1 numbers already appear in the complication, and "0.73 → 0.88" is saved for Lesson 2 and the close - three uses would wear it out>
 
 **Roadmap slide - ~1 min, 1 slide:** title = the answer. Below, the 3 lesson claims as full sentences. Not titled "Agenda".
-1. Classic NER sees what a name looks like; an LLM judges whether it's personal data.
-2. Too slow, too variable, too fragile to run alone, so give it the smallest job that needs judgement.
+1. An LLM brings the nuance classic NER can't, but loses the consistency anonymization needs.
+2. Deterministic tools find and place, the LLM answers 1 or 0: give it the smallest job that needs judgement.
 3. Users want to keep working on their document and stay in control of it, and that control step can become your evaluation.
 
 ---
 
-## Lesson 1 - what an LLM brings compared with classic NER - ~4:30, 3 slides
+## Lesson 1 - what an LLM brings compared with classic NER, and its price - ~5:30, 4 slides
+
+Narrative: two sides of the same coin. **Nuance:** anonymization needs judgement (a job title isn't a person, an administration's address isn't a resident's) that NER can only learn through annotated data and retraining, while an LLM learns it from a rule + a few examples in the prompt (few-shot). **Price:** that flexibility comes with less determinism, and an anonymization process needs determinism: the same detections every run, a parseable output, exact text positions to mask.
 
 Background - classic NER vs LLM:
 
@@ -63,17 +65,20 @@ Background - classic NER vs LLM:
 |---|---|---|
 | Question it answers | "Does this look like a name?" | "Is this personal data about an individual?" |
 | What it uses | Shape of the words: capitals, titles, nearby words | The whole text block + general world knowledge |
-| Rule for what counts | Fixed by training; changing it = retraining | Written in the prompt; changing it = editing text |
-| Speed / reliability | Milliseconds, same answer every time, exact text positions | Slow, can vary, bad at text positions (→ Lesson 2) |
+| Rule for what counts | Learnt from annotated examples; changing it = annotating + retraining. GLiNER picks categories at inference, but a category is one word ("person") - no exceptions | Written in the prompt + a few solved examples (few-shot: ours has 2, `config.py:78-87`); changing it = editing text |
+| Consistency | Same answer every run | Varies between runs, even at temperature 0 + fixed seed |
+| Output | Typed spans, nothing to parse | Generated text (JSON): can be invalid |
+| Positions | Exact by construction: the tokenizer maps each token back to its character offsets | Wrong: it reads tokens, not characters, and must count what it can't see |
+| Speed | Seconds | Minutes (→ Lesson 2) |
 
 1. **Claim slide:** "Classic NER recognises what a name looks like. An LLM judges whether it's personal data, in context and following a rule you write."
    - Context line: GLiNER finds almost everything, but also flags job titles as people.
 2. **Evidence slide:** "On top of GLiNER, Gemma removed most false person detections, exactly the ones its rule excludes, without losing a real one."
    - Exhibit - person detection, config B vs C (mean of 3 runs):
-     - False positives: 6 → 2–3 (job titles: "Senior HCV Caseworker", "Hearing Officer", "spouse") - the prompt's rule lists "job titles, professional roles" as not personal data (`src/incognito/core/config.py:62`): this is the "following a rule you write" half of the claim, shown in the data
+     - False positives: 6 → 2–3 (removed: "Senior HCV Caseworker", "Hearing Officer" ×2, sometimes "Head of Household") - the prompt's rule lists "job titles, professional roles" as not personal data (`src/incognito/core/config.py:62`): this is the "following a rule you write" half of the claim, shown in the data
      - Precision 0.70 → 0.84, F1 0.80 → 0.88, recall unchanged at 0.93
      - Whole pipeline: precision 0.74 → 0.80, F1 0.84 → 0.88, recall unchanged at 0.97
-   - Supporting fact: even alone, when Gemma flags something it is usually right (precision 0.91, 1.00 on persons) - its judgement is good, its coverage isn't (→ Lesson 2).
+   - Supporting fact: even alone, when Gemma flags something it is usually right (precision 0.89, 0.97 on persons) - its judgement is good, its consistency isn't (→ slide 4 of this lesson).
    - Footnote: "2 synthetic English documents, 35 items: one item moves person precision by ~6 pts - indicative."
    - <remaining Gemma error: "Executive Director" sometimes kept>
 3. **Next time:** "Write the rule once - what counts, about whom, in which context - and use it both as the prompt and as the labelling guide."
@@ -83,33 +88,37 @@ Background - classic NER vs LLM:
      - One personal address (`5318 Bryant Avenue South`, page 4) is missing from the labels, so a correct detection is counted as an error.
    - <addresses are not sent to Gemma (commit `9ea1819`): 6 address false positives remain, 4 of them are the bare words "address", "Address", "Mailing address", "Previous addresses" - trivial for an LLM to reject. Re-test sending addresses to Gemma with the current extractor: possibly a quick win, and a strong live example>
    - <fix the golden dataset (add the page-4 Bryant Avenue mention, decide on institutional addresses) and re-run before quoting final numbers>
+4. **Price slide:** "The price: not consistent, not well formatted, not precise on positions." (Gemma alone, V1 detector)
+   - **Not consistent:** same text, temperature 0, seed 42: 20, 21 or 24 correct detections depending on the run (recall 0.57–0.69). Probably parallel requests batched on the GPU. The app itself sets no temperature or seed (`src/incognito/ollama/manager.py`). NER: one run is enough.
+   - **Not well formatted:** invalid JSON on 11–14 of 200 blocks per run (~6.5%) - those blocks lose their detections.
+   - **Not precise on positions (checked):** of ~22 correct detections per run, only 1 had the right character offsets (strict F1 0.06). Why: an LLM sees tokens, not characters, so it must count characters it can't see; a token-classification NER maps each token back to its character offsets through the tokenizer, so its spans are exact by construction (boundaries can still be off, e.g. including "Mr.", but always on text it saw). Masking needs those positions. Even the "repair" depends on the LLM copying the text verbatim (`compare_pipelines.py:90`).
+   - Takeaway on screen: its judgement is still good (precision 0.89). Transition to Lesson 2: keep the judgement, don't depend on its consistency.
 
 ---
 
-## Lesson 2 - why the LLM shouldn't work alone - ~4:30, 3 slides
+## Lesson 2 - give the LLM only the judgement - ~3:30, 3 slides
+
+Each Lesson 1 weakness gets its remedy: positions → regex + GLiNER; format → Gemma answers 1 or 0; consistency → if Gemma varies, only precision varies, recall stays GLiNER's; slowness → 19 calls instead of 200.
 
 How the final design uses Gemma (`src/incognito/pipeline/detector.py`, `src/incognito/pipeline/detect_ner.py`):
 - regex (phones, emails) → GLiNER (persons, addresses) → deduplication → Gemma reviews GLiNER's **person** candidates only.
 - Gemma gets the full text block + a numbered list of candidates and answers 1 or 0 for each. Batches of 10, 5 calls in parallel.
 - It never adds anything: it only removes false positives. If Gemma fails or skips a candidate, the candidate stays redacted.
 
-1. **Claim slide:** "An LLM is too slow, too variable and too fragile in its output to run the pipeline, so give it the smallest job that needs judgement."
+1. **Claim slide:** "Give the LLM the smallest job that needs judgement." (the three weaknesses moved to Lesson 1's price slide)
    - Context line: our first version (V1) asked Gemma to find all personal data and return it as JSON with text positions.
-2. **Evidence slide:** "Same model, smaller job: F1 0.69 → 0.88, 15 minutes → 1 minute."
+2. **Evidence slide:** "Same model, smaller job: F1 0.73 → 0.88, 10 minutes → 1 minute."
    - Exhibit - the comparison table (`docs/pipeline_comparison/README.md`):
 
      | Configuration | Precision | Recall | F1 | Time, 2 docs (7 pages) | Gemma calls |
      |---|---|---|---|---|---|
-     | A. Gemma alone, as the app used it | 1.00 | 0.03 | 0.06 | ~15 min | 200 |
-     | A. Gemma alone, positions repaired | 0.91 | 0.56 | 0.69 | ~15 min | 200 |
-     | B. Regex + GLiNER | 0.74 | 0.97 | 0.84 | 24 s | 0 |
+     | A. Gemma alone, as the app used it | 1.00 | 0.03 | 0.06 | ~10 min | 200 |
+     | A. Gemma alone, positions repaired | 0.89 | 0.62 | 0.73 | ~10 min | 200 |
+     | B. Regex + GLiNER | 0.74 | 0.97 | 0.84 | 20 s | 0 |
      | C. Regex + GLiNER + Gemma (current) | 0.80 | 0.97 | 0.88 | ~1 min | 19 |
 
-   - The three weaknesses, each with its number:
-     - **Fragile output:** of ~20 correct detections per run, only 1 had the right text position; invalid JSON on 15–16 of 200 calls per run (~8%).
-     - **Slow:** 12–20 min for 7 pages alone (10–16 min for the 5-page document) vs 24 s for regex + GLiNER (~38× faster) and ~1 min with Gemma as reviewer.
-     - **Variable:** even with temperature 0 and a fixed seed, results changed between runs (A: F1 0.68–0.70; C: 2–3 person false positives, 48–95 s). Probably parallel requests batched on the GPU.
-   - Also: alone, it misses ~45% of personal data (recall 0.56) - GLiNER does the finding (recall 0.97).
+   - Slowness, the last weakness of the LLM alone: ~10 min for 7 pages vs 20 s for regex + GLiNER (~29×) and ~1 min with Gemma as reviewer.
+   - Also: alone, it misses ~38% of personal data (recall 0.62) - GLiNER does the finding (recall 0.97).
    - <the app itself sets no temperature or seed (`src/incognito/ollama/manager.py`): production is likely more variable than these runs - say it, or fix it before the talk>
    - <the V1 prompt asks about "French text" on an English corpus and asks for character positions: say it upfront, it's the honest version of the comparison - the "repaired" row removes the positions problem>
 3. **Next time:**
@@ -119,7 +128,7 @@ How the final design uses Gemma (`src/incognito/pipeline/detector.py`, `src/inco
    - "When the LLM fails, keep the redaction."
    - <pick 2 max for the slide, the rest goes to the speaker notes>
 
-<optional "not alone" bonus, to keep for Q&A: a one-line extraction fix (joining PDF lines with a newline, `src/incognito/pipeline/extractor.py`, **not committed yet**) raised recall from 0.83 (README) to 0.97 - more than any model change. Verify with a run with and without the fix before using it>
+<optional "not alone" bonus, to keep for Q&A: a one-line extraction fix (joining PDF lines with a newline, `src/incognito/pipeline/extractor.py`, committed in `bf32760`) raised recall from 0.83 (README) to 0.97 - more than any model change. Verify with a run with and without the fix before using it>
 
 ---
 
@@ -156,7 +165,7 @@ How the final design uses Gemma (`src/incognito/pipeline/detector.py`, `src/inco
 3. Build the human review as an evaluation feature: every correction is a label you don't have to create.
 
 **Close slide (~1 min):** memorable number, then open the questions.
-- "Same LLM, smaller job: from 15 minutes to 1, from F1 0.69 to 0.88, from 200 calls to 19."
+- "Same LLM, smaller job: from 10 minutes to 1, from F1 0.73 to 0.88, from 200 calls to 19."
 - **Perspectives (2 lines on the slide, ~20 s):**
   - "Next: a dedicated personal-data model as the finder (OpenAI Privacy Filter), Gemma kept as the reviewer." → answers Lesson 2.
   - "GLiNER fine-tuned on French, with review-screen corrections as training and test data." → extends Lesson 3.
